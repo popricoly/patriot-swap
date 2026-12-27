@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Конструктор — PATRIOT SWAP</title>
+  <title>Конфигуратор PATRIOT PICKUP — PATRIOT SWAP</title>
+  <meta name="description" content="2D-конфигуратор УАЗ Патриот Пикап: цвет, колёса, подвеска, бампер, лебёдка, двигатель.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/configurator.css">
 </head>
-<body>
+<body class="page-configurator">
 
 <header class="header">
   <div class="container header-inner">
@@ -28,208 +30,224 @@
   </div>
 </header>
 
-<main>
-  <section class="section" style="padding-top:140px">
-    <div class="container">
-      <span class="eyebrow reveal">Конструктор</span>
-      <h2 class="headline-metal reveal mb-8">Соберите свой Patriot</h2>
+<main class="cfg-main">
 
-      <div class="config-grid">
-        <div>
+  <div class="cfg-container">
 
-          <div class="config-group reveal">
-            <h3>Модификация</h3>
-            <div class="config-options" data-group="preset">
-              <div class="config-option active" data-value="standard" data-base="1500000">Стандарт</div>
-              <div class="config-option" data-value="pickup" data-base="1650000">Пикап</div>
-              <div class="config-option" data-value="expedition" data-base="2100000">Экспедиция</div>
-              <div class="config-option" data-value="extreme" data-base="2400000">Экстремал</div>
-            </div>
-            <p class="muted" id="preset-desc" style="font-size:13px;margin-top:12px">
-              Базовая сборка: 5VZ-FE V6, АКПП A340E, внедорожник, колёса 33″, штатные мосты.
-            </p>
-          </div>
+    <!-- ================= ЛЕВАЯ КОЛОНКА: СЦЕНА ================= -->
+    <section class="cfg-stage" aria-label="Предпросмотр конфигурации">
 
-          <div class="config-group reveal">
-            <h3>Двигатель</h3>
-            <div class="config-options" data-group="engine">
-              <div class="config-option active" data-value="v6" data-price="0">5VZ-FE V6</div>
-              <div class="config-option" data-value="v8" data-price="200000">1UZ-FE V8</div>
-            </div>
-          </div>
+      <div class="cfg-car-frame">
 
-          <div class="config-group reveal">
-            <h3>Трансмиссия</h3>
-            <div class="config-options" data-group="transmission">
-              <div class="config-option active" data-value="at" data-price="0">АКПП A340E</div>
-              <div class="config-option" data-value="mt" data-price="0">МКПП R151F</div>
-            </div>
-            <p class="muted" style="font-size:13px;margin-top:12px">
-              <strong>АКПП A340E</strong> — комфорт в городе и на бездорожье. <strong>МКПП R151F</strong> — полный контроль и ремонтопригодность.
-            </p>
-          </div>
+        <div class="cfg-car" id="cfg-car" style="--body-color:#1a1a1a">
 
-          <div class="config-group reveal">
-            <h3>Кузов</h3>
-            <div class="config-options" data-group="body">
-              <div class="config-option active" data-value="suv" data-price="0">Внедорожник</div>
-              <div class="config-option" data-value="pickup" data-price="150000">Пикап</div>
-            </div>
-          </div>
+          <!-- 1. Тень -->
+          <div class="cfg-layer" id="layer-shadow"></div>
 
-          <div class="config-group reveal">
-            <h3>Колёса</h3>
-            <div class="config-options" data-group="wheels">
-              <div class="config-option active" data-value="33" data-price="0">33″</div>
-              <div class="config-option" data-value="35" data-price="80000">35″</div>
-            </div>
-          </div>
+          <!-- 2. Элементы подвески (показываются при лифте) -->
+          <div class="cfg-layer" id="layer-suspension"></div>
 
-          <div class="config-group reveal">
-            <h3>Мосты</h3>
-            <div class="config-options" data-group="axles">
-              <div class="config-option active" data-value="stock" data-price="0">Штатные</div>
-              <div class="config-option" data-value="portal" data-price="350000">Портальные</div>
-            </div>
-            <p class="muted" id="axles-desc" style="font-size:13px;margin-top:12px">
-              Штатные мосты УАЗ — без изменений.
-            </p>
-          </div>
+          <!-- 3. Цвет кузова (через CSS-маску + background-color) -->
+          <div class="cfg-layer cfg-body-color" id="layer-body-color"></div>
 
-          <div class="config-group reveal">
-            <h3>Подвеска</h3>
-            <div class="config-options" data-group="suspension">
-              <div class="config-option active" data-value="standard" data-price="0">Стандарт</div>
-              <div class="config-option" data-value="coilover" data-price="120000">Coilover</div>
-              <div class="config-option" data-value="longtravel" data-price="280000">Long Travel</div>
-            </div>
-          </div>
+          <!-- 4. Затенение кузова (multiply) -->
+          <div class="cfg-layer cfg-body-shade" id="layer-body-shade"></div>
 
-          <div class="config-group reveal">
-            <h3>Покрытие</h3>
-            <div class="config-options" data-group="paint">
-              <div class="config-option active" data-value="none" data-price="0">Без покрытия</div>
-              <div class="config-option" data-value="raptor" data-price="120000">Raptor</div>
-            </div>
-          </div>
+          <!-- 5. Стёкла -->
+          <div class="cfg-layer" id="layer-windows"></div>
 
-          <div class="config-group" id="raptor-color-group" style="display:none">
-            <h3>Цвет покрытия Raptor</h3>
-            <div class="config-options" data-group="raptorColor">
-              <div class="config-option active" data-value="black" data-price="0">Чёрный</div>
-              <div class="config-option" data-value="graphite" data-price="0">Графит</div>
-              <div class="config-option" data-value="orange" data-price="0">Оранжевый</div>
-              <div class="config-option" data-value="white" data-price="0">Белый</div>
-              <div class="config-option" data-value="khaki" data-price="0">Хаки</div>
-              <div class="config-option" data-value="red" data-price="0">Красный</div>
-            </div>
-          </div>
+          <!-- 6. Детали: решётка, фары, ручки -->
+          <div class="cfg-layer" id="layer-details"></div>
 
-          <div class="config-group reveal">
-            <h3>Лебёдка</h3>
-            <div class="config-options" data-group="winch">
-              <div class="config-option active" data-value="no" data-price="0">Без лебёдки</div>
-              <div class="config-option" data-value="yes" data-price="80000">Установлена</div>
-            </div>
-          </div>
+          <!-- 7. Бамперы -->
+          <div class="cfg-layer" id="layer-bumper-stock"></div>
+          <div class="cfg-layer" id="layer-bumper-armored"></div>
 
-          <div class="config-group reveal">
-            <h3>Блокировки дифференциалов</h3>
-            <div class="config-options" data-group="lockers">
-              <div class="config-option active" data-value="none" data-price="0">Без блокировок</div>
-              <div class="config-option" data-value="rear" data-price="90000">Задняя</div>
-              <div class="config-option" data-value="front-rear" data-price="170000">Передняя + задняя</div>
-            </div>
-          </div>
+          <!-- 8. Лебёдка -->
+          <div class="cfg-layer" id="layer-winch"></div>
 
-          <div class="config-group reveal">
-            <h3>Шноркель</h3>
-            <div class="config-options" data-group="snorkel">
-              <div class="config-option active" data-value="no" data-price="0">Без шноркеля</div>
-              <div class="config-option" data-value="yes" data-price="35000">Установлен</div>
-            </div>
-          </div>
+          <!-- 9. Шины -->
+          <div class="cfg-layer" id="layer-tires"></div>
 
-          <div class="config-group reveal">
-            <h3>Силовые бамперы</h3>
-            <div class="config-options" data-group="bumpers">
-              <div class="config-option active" data-value="stock" data-price="0">Штатные</div>
-              <div class="config-option" data-value="front" data-price="65000">Передний силовой</div>
-              <div class="config-option" data-value="front-rear" data-price="120000">Передний + задний</div>
-            </div>
-          </div>
+          <!-- 10. Диски -->
+          <div class="cfg-layer" id="layer-discs"></div>
 
-          <div class="config-group reveal">
-            <h3>Силовые пороги</h3>
-            <div class="config-options" data-group="sliders">
-              <div class="config-option active" data-value="no" data-price="0">Без порогов</div>
-              <div class="config-option" data-value="yes" data-price="45000">Установлены</div>
-            </div>
-          </div>
+        </div><!-- /cfg-car -->
 
-          <div class="config-group reveal">
-            <h3>Дополнительный свет</h3>
-            <div class="config-options" data-group="lights">
-              <div class="config-option active" data-value="stock" data-price="0">Штатный</div>
-              <div class="config-option" data-value="ledbar" data-price="40000">LED-балка</div>
-              <div class="config-option" data-value="full" data-price="75000">Балка + туманки + рабочий свет</div>
-            </div>
-          </div>
+      </div><!-- /cfg-car-frame -->
 
-          <div class="config-group reveal">
-            <h3>Экспедиционный багажник</h3>
-            <div class="config-options" data-group="roofrack">
-              <div class="config-option active" data-value="no" data-price="0">Без багажника</div>
-              <div class="config-option" data-value="yes" data-price="90000">Установлен</div>
-            </div>
-          </div>
+      <!-- Динамические характеристики -->
+      <div class="cfg-live-specs" aria-live="polite">
+        <div class="cfg-spec-item">
+          <span>Двигатель</span>
+          <strong id="spec-engine">—</strong>
+        </div>
+        <div class="cfg-spec-item">
+          <span>Мощность</span>
+          <strong id="spec-power">—</strong>
+        </div>
+        <div class="cfg-spec-item">
+          <span>Колёса</span>
+          <strong id="spec-wheels">—</strong>
+        </div>
+        <div class="cfg-spec-item">
+          <span>Подвеска</span>
+          <strong id="spec-suspension">—</strong>
+        </div>
+      </div>
 
-          <div class="config-group reveal">
-            <h3>Защита днища</h3>
-            <div class="config-options" data-group="skidplate">
-              <div class="config-option active" data-value="no" data-price="0">Без защиты</div>
-              <div class="config-option" data-value="yes" data-price="35000">Стальная защита</div>
-            </div>
-          </div>
+      <!-- Сообщение, если PNG-слои отсутствуют -->
+      <div class="cfg-missing" id="cfg-missing" hidden>
+        <strong>⚠ Не все слои найдены</strong>
+        <p>Проверьте, что в папке <code>img/layers/</code> лежат все 16 PNG-файлов. Подробный список — в инструкции.</p>
+        <ul id="cfg-missing-list"></ul>
+      </div>
 
-          <div class="config-group reveal">
-            <h3>Сиденья</h3>
-            <div class="config-options" data-group="seats">
-              <div class="config-option active" data-value="stock" data-price="0">Штатные</div>
-              <div class="config-option" data-value="comfort" data-price="120000">Комфорт (кожа, подогрев)</div>
-              <div class="config-option" data-value="recaro" data-price="220000">Recaro (спортивные)</div>
-            </div>
-          </div>
+    </section><!-- /cfg-stage -->
 
+
+    <!-- ================= ПРАВАЯ КОЛОНКА: ОПЦИИ ================= -->
+    <aside class="cfg-panel" aria-label="Настройки конфигурации">
+
+      <h2 class="cfg-panel-title">Конфигуратор</h2>
+
+      <!-- Двигатель -->
+      <div class="cfg-group">
+        <h3>Двигатель</h3>
+        <div class="cfg-options" data-group="engine">
+          <button type="button" data-value="stock" class="active">Штатный ЗМЗ-409</button>
+          <button type="button" data-value="v6">Toyota 5VZ-FE V6</button>
+          <button type="button" data-value="v8">Toyota 1UZ-FE V8</button>
+        </div>
+      </div>
+
+      <!-- Цвет кузова -->
+      <div class="cfg-group">
+        <h3>Цвет кузова</h3>
+        <div class="cfg-colors" data-group="bodyColor">
+          <button type="button" data-value="black" style="--c:#1a1a1a" aria-label="Чёрный"></button>
+          <button type="button" data-value="white" style="--c:#e8e8e8" aria-label="Белый"></button>
+          <button type="button" data-value="silver" style="--c:#a8aeb5" aria-label="Серебристый"></button>
+          <button type="button" data-value="graphite" style="--c:#3a3f44" aria-label="Графит"></button>
+          <button type="button" data-value="orange" style="--c:#ff6b00" aria-label="Оранжевый"></button>
+          <button type="button" data-value="khaki" style="--c:#5c5a3a" aria-label="Хаки"></button>
+          <button type="button" data-value="red" style="--c:#b3261e" aria-label="Красный"></button>
+          <button type="button" data-value="blue" style="--c:#2c4a6e" aria-label="Синий"></button>
+        </div>
+      </div>
+
+      <!-- Колёса -->
+      <div class="cfg-group">
+        <h3>Колёса</h3>
+        <div class="cfg-options" data-group="wheels">
+          <button type="button" data-value="33" class="active">33″</button>
+          <button type="button" data-value="35">35″</button>
+        </div>
+      </div>
+
+      <!-- Диски -->
+      <div class="cfg-group">
+        <h3>Диски</h3>
+        <div class="cfg-options" data-group="discs">
+          <button type="button" data-value="black" class="active">Чёрные</button>
+          <button type="button" data-value="silver">Серебро</button>
+          <button type="button" data-value="bronze">Бронза</button>
+          <button type="button" data-value="white">Белые</button>
+        </div>
+      </div>
+
+      <!-- Подвеска -->
+      <div class="cfg-group">
+        <h3>Подвеска</h3>
+        <div class="cfg-options" data-group="suspension">
+          <button type="button" data-value="standard" class="active">Стандарт</button>
+          <button type="button" data-value="coilover">Coilover +40 мм</button>
+          <button type="button" data-value="longtravel">Long Travel +80 мм</button>
+        </div>
+      </div>
+
+      <!-- Бампер -->
+      <div class="cfg-group">
+        <h3>Передний бампер</h3>
+        <div class="cfg-options" data-group="bumper">
+          <button type="button" data-value="stock" class="active">Штатный</button>
+          <button type="button" data-value="armored">Силовой</button>
+        </div>
+      </div>
+
+      <!-- Лебёдка -->
+      <div class="cfg-group">
+        <h3>Лебёдка</h3>
+        <div class="cfg-options" data-group="winch">
+          <button type="button" data-value="no" class="active">Без лебёдки</button>
+          <button type="button" data-value="yes">Установить</button>
+        </div>
+      </div>
+
+      <!-- Сводка -->
+      <div class="cfg-summary">
+        <div class="cfg-summary-rows" id="cfg-summary-rows"></div>
+
+        <div class="cfg-summary-total">
+          <span>Доплата за опции</span>
+          <strong id="cfg-total">0 ₽</strong>
         </div>
 
-        <aside class="config-summary reveal">
-          <span class="eyebrow">Предварительный расчёт</span>
-          <div class="total" id="config-total">1 500 000 ₽</div>
-          <div id="config-breakdown" class="muted" style="font-size:13px;line-height:1.7;margin-bottom:20px;max-height:340px;overflow-y:auto"></div>
-          <p class="muted" style="font-size:13px">Итоговая стоимость зависит от состояния донора и дополнительных работ.</p>
-          <a href="contacts.html" class="btn btn-primary" style="width:100%;margin-top:20px">Оставить заявку</a>
-        </aside>
+        <p class="cfg-summary-note">
+          Итоговая стоимость зависит от состояния донора. Цены редактируются в
+          <code>js/configurator.js</code> → объект <code>CONFIG</code>.
+        </p>
+
+        <div class="cfg-summary-actions">
+          <button type="button" class="cfg-btn cfg-btn-outline" id="btn-save">
+            💾 Сохранить комплектацию
+          </button>
+          <button type="button" class="cfg-btn cfg-btn-primary" id="btn-send">
+            📩 Отправить заявку
+          </button>
+        </div>
       </div>
-    </div>
-  </section>
+
+    </aside>
+
+  </div><!-- /cfg-container -->
+
 </main>
+
+<!-- ================= TOAST ================= -->
+<div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite"></div>
+
+<!-- ================= МОДАЛКА «ЗАЯВКА» ================= -->
+<div class="cfg-modal" id="cfg-modal" hidden>
+  <div class="cfg-modal-inner" role="dialog" aria-modal="true" aria-labelledby="cfg-modal-title">
+    <button type="button" class="cfg-modal-close" id="cfg-modal-close" aria-label="Закрыть">×</button>
+    <h3 id="cfg-modal-title">Заявка на конфигурацию</h3>
+
+    <pre class="cfg-modal-pre" id="cfg-modal-pre"></pre>
+
+    <div class="cfg-modal-actions">
+      <a class="cfg-btn cfg-btn-primary" id="cfg-modal-mail" href="#">✉ Открыть почту</a>
+      <button type="button" class="cfg-btn cfg-btn-outline" id="cfg-modal-copy">📋 Скопировать текст</button>
+    </div>
+  </div>
+</div>
 
 <footer class="footer">
   <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo mb-6">PATRIOT<span>SWAP</span></div>
+        <p class="muted" style="max-width:320px;font-size:14px">Производство пикапов и джипов на базе УАЗ Патриот с двигателями Toyota 1UZ-FE и 5VZ-FE.</p>
+      </div>
+      <div><h4>Продукты</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="configurator.html">Конструктор</a></li><li><a href="gallery.html">Галерея</a></li></ul></div>
+      <div><h4>Компания</h4><ul><li><a href="about.html">О нас</a></li><li><a href="production.html">Производство</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
+      <div><h4>Связь</h4><ul><li><a href="mailto:popricoly2@gmail.com">popricoly2@gmail.com</a></li></ul></div>
+    </div>
     <div class="footer-bottom"><span>© <span data-year=""></span> PATRIOT SWAP.</span></div>
   </div>
 </footer>
 
-<!-- ПЛАВАЮЩАЯ МОДЕЛЬ -->
-<div class="model-viewer" id="model-viewer">
-  <div class="model-viewer-car">
-    <img id="model-viewer-image" src="" alt="Конфигурация">
-    <div class="model-viewer-tint" id="model-viewer-tint"></div>
-    <button class="model-viewer-close" id="model-viewer-close" aria-label="Скрыть">×</button>
-  </div>
-</div>
-
+<script src="js/configurator.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
