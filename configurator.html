@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Конфигуратор PATRIOT PICKUP — PATRIOT SWAP</title>
-  <meta name="description" content="2D-конфигуратор УАЗ Патриот Пикап: цвет кузова, колёса 33/35/37, подвеска, силовой бампер, лебёдка, двигатель.">
+  <meta name="description" content="2D-конфигуратор УАЗ Патриот Пикап: двигатель, КПП, цвет, колёса 33/35/37, подвеска, бамперы, лебёдка, свет, багажник, шноркель, блокировки.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -64,6 +64,14 @@
           <strong id="spec-engine">—</strong>
         </div>
         <div class="cfg-spec-item">
+          <span>КПП</span>
+          <strong id="spec-transmission">—</strong>
+        </div>
+        <div class="cfg-spec-item">
+          <span>Мощность</span>
+          <strong id="spec-power">—</strong>
+        </div>
+        <div class="cfg-spec-item">
           <span>Колёса</span>
           <strong id="spec-wheels">—</strong>
         </div>
@@ -80,8 +88,8 @@
           <strong id="spec-winch">—</strong>
         </div>
         <div class="cfg-spec-item">
-          <span>Мощность</span>
-          <strong id="spec-power">—</strong>
+          <span>Свет</span>
+          <strong id="spec-lights">—</strong>
         </div>
       </div>
 
@@ -92,6 +100,31 @@
 
       <h2 class="cfg-panel-title">Соберите свой Patriot</h2>
 
+      <!-- Текущий пресет -->
+      <p class="cfg-current-preset">
+        Модификация: <strong id="cfg-preset-name">Стандарт</strong>
+      </p>
+
+      <!-- Пресеты модификаций -->
+      <div class="cfg-presets" data-group="preset">
+        <button type="button" class="cfg-preset" data-value="standard">
+          <span class="cfg-preset-name">Стандарт</span>
+          <span class="cfg-preset-desc">Базовая сборка на штатном двигателе</span>
+        </button>
+        <button type="button" class="cfg-preset" data-value="pickup">
+          <span class="cfg-preset-name">Пикап</span>
+          <span class="cfg-preset-desc">V6 Toyota, город и лёгкое бездорожье</span>
+        </button>
+        <button type="button" class="cfg-preset" data-value="tourist">
+          <span class="cfg-preset-name">Туристический</span>
+          <span class="cfg-preset-desc">Экспедиционная подготовка для дальних поездок</span>
+        </button>
+        <button type="button" class="cfg-preset" data-value="extreme">
+          <span class="cfg-preset-name">Экстрим</span>
+          <span class="cfg-preset-desc">Максимальная проходимость и внедорожная экипировка</span>
+        </button>
+      </div>
+
       <!-- Двигатель -->
       <div class="cfg-group">
         <h3>Двигатель</h3>
@@ -99,6 +132,15 @@
           <button type="button" data-value="stock" class="active">Штатный ЗМЗ-409</button>
           <button type="button" data-value="v6">Toyota 5VZ-FE V6</button>
           <button type="button" data-value="v8">Toyota 1UZ-FE V8</button>
+        </div>
+      </div>
+
+      <!-- КПП -->
+      <div class="cfg-group">
+        <h3>Коробка передач</h3>
+        <div class="cfg-options" data-group="transmission">
+          <button type="button" data-value="at" class="active">АКПП A340E</button>
+          <button type="button" data-value="mt">МКПП R151F</button>
         </div>
       </div>
 
@@ -137,12 +179,13 @@
         </div>
       </div>
 
-      <!-- Бампер -->
+      <!-- Бамперы -->
       <div class="cfg-group">
-        <h3>Передний бампер</h3>
+        <h3>Силовые бамперы</h3>
         <div class="cfg-options" data-group="bumper">
-          <button type="button" data-value="stock" class="active">Штатный</button>
-          <button type="button" data-value="armored">Силовой</button>
+          <button type="button" data-value="stock" class="active">Штатные</button>
+          <button type="button" data-value="front">Передний силовой</button>
+          <button type="button" data-value="front-rear">Передний + задний</button>
         </div>
       </div>
 
@@ -154,6 +197,72 @@
           <button type="button" data-value="yes">Установить</button>
         </div>
         <p class="cfg-group-note">Лебёдка устанавливается только с силовым бампером.</p>
+      </div>
+
+      <!-- Доп. свет -->
+      <div class="cfg-group">
+        <h3>Дополнительный свет</h3>
+        <div class="cfg-options" data-group="lights">
+          <button type="button" data-value="stock" class="active">Штатный</button>
+          <button type="button" data-value="ledbar">LED-балка</button>
+          <button type="button" data-value="full">Балка + туманки + рабочий свет</button>
+        </div>
+      </div>
+
+      <!-- Багажник -->
+      <div class="cfg-group">
+        <h3>Экспедиционный багажник</h3>
+        <div class="cfg-options" data-group="roofrack">
+          <button type="button" data-value="no" class="active">Без багажника</button>
+          <button type="button" data-value="yes">Установить</button>
+        </div>
+      </div>
+
+      <!-- Шноркель -->
+      <div class="cfg-group">
+        <h3>Шноркель</h3>
+        <div class="cfg-options" data-group="snorkel">
+          <button type="button" data-value="no" class="active">Без шноркеля</button>
+          <button type="button" data-value="yes">Установить</button>
+        </div>
+      </div>
+
+      <!-- Пороги -->
+      <div class="cfg-group">
+        <h3>Силовые пороги</h3>
+        <div class="cfg-options" data-group="sliders">
+          <button type="button" data-value="no" class="active">Без порогов</button>
+          <button type="button" data-value="yes">Установить</button>
+        </div>
+      </div>
+
+      <!-- Защита днища -->
+      <div class="cfg-group">
+        <h3>Защита днища</h3>
+        <div class="cfg-options" data-group="skidplate">
+          <button type="button" data-value="no" class="active">Без защиты</button>
+          <button type="button" data-value="yes">Стальная защита</button>
+        </div>
+      </div>
+
+      <!-- Блокировки -->
+      <div class="cfg-group">
+        <h3>Блокировки дифференциалов</h3>
+        <div class="cfg-options" data-group="lockers">
+          <button type="button" data-value="none" class="active">Без блокировок</button>
+          <button type="button" data-value="rear">Задняя</button>
+          <button type="button" data-value="front-rear">Передняя + задняя</button>
+        </div>
+      </div>
+
+      <!-- Сиденья -->
+      <div class="cfg-group">
+        <h3>Сиденья</h3>
+        <div class="cfg-options" data-group="seats">
+          <button type="button" data-value="stock" class="active">Штатные</button>
+          <button type="button" data-value="comfort">Комфорт (кожа, подогрев)</button>
+          <button type="button" data-value="recaro">Recaro</button>
+        </div>
       </div>
 
       <!-- Сводка -->
@@ -185,10 +294,10 @@
   </div>
 </main>
 
-<!-- ================= TOAST ================= -->
+<!-- TOAST -->
 <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite"></div>
 
-<!-- ================= МОДАЛКА ================= -->
+<!-- МОДАЛКА -->
 <div class="cfg-modal" id="cfg-modal" hidden>
   <div class="cfg-modal-inner" role="dialog" aria-modal="true" aria-labelledby="cfg-modal-title">
     <button type="button" class="cfg-modal-close" id="cfg-modal-close" aria-label="Закрыть">×</button>
