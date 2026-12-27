@@ -16,7 +16,7 @@ window.APP_DATA = {
       donor: 'Toyota 5VZ-FE 3.4 V6',
       shortDesc: 'Закрытый кузов, МКПП R151F, усиленная рама, колёса 33″.',
       priceFrom: 'от 1 650 000 ₽',
-      image: img/uaz-pickup-v6.jpg
+      image:img/patriot-gray.png
     },
     {
       id: 'pickup-v6',
