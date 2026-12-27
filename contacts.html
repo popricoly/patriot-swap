@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контакты — PATRIOT SWAP</title>
+<meta name="description" content="Отправьте заявку на производство пикапа или джипа на базе УАЗ Патриот. Свяжитесь с PATRIOT SWAP.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">PATRIOT<span>SWAP</span></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="production.html">Производство</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="configurator.html">Конструктор</a>
+      <a href="about.html">О нас</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="contacts.html" class="nav-cta">Заказать</a>
+    </nav>
+    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="section" style="padding-top:160px">
+    <div class="container">
+      <div class="text-center mb-8">
+        <span class="eyebrow reveal">Контакты</span>
+        <h2 class="reveal">Отправьте заявку</h2>
+        <p class="muted reveal" style="max-width:600px; margin-inline:auto">Заполните форму — мы свяжемся с вами для обсуждения деталей проекта.</p>
+      </div>
+
+      <div class="grid grid-2" style="gap:56px">
+        <div class="reveal">
+          <h3 class="mb-4">Форма заказа</h3>
+          <form id="order-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Имя *</label>
+                <input class="form-control" type="text" id="name" name="name" required minlength="2">
+                <div class="form-error" data-for="name">Укажите имя (минимум 2 символа)</div>
+              </div>
+              <div class="form-group">
+                <label for="phone">Телефон *</label>
+                <input class="form-control" type="tel" id="phone" name="phone" required pattern="[\d\s\+\-\(\)]{7,}">
+                <div class="form-error" data-for="phone">Укажите телефон (минимум 7 символов)</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Электронная почта *</label>
+              <input class="form-control" type="email" id="email" name="email" required>
+              <div class="form-error" data-for="email">Укажите корректный email</div>
+            </div>
+            <div class="form-group">
+              <label for="model">Интересующая модель</label>
+              <select class="form-control" id="model" name="model">
+                <option value="">— Не выбрано —</option>
+                <option value="custom">Индивидуальный проект</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bodyType">Тип кузова</label>
+              <select class="form-control" id="bodyType" name="bodyType">
+                <option value="">— Не выбрано —</option>
+                <option value="Пикап">Пикап</option>
+                <option value="Джип (внедорожник)">Джип (внедорожник)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="transmission">Коробка передач</label>
+              <select class="form-control" id="transmission" name="transmission">
+                <option value="">— Не выбрано —</option>
+                <option value="АКПП A340E">АКПП A340E (4-ст.)</option>
+                <option value="МКПП для 1UZ">МКПП для 1UZ (уточняется)</option>
+                <option value="МКПП R151F">МКПП R151F (для 5VZ)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="raptorColor">Цвет покрытия Raptor (если требуется)</label>
+              <select class="form-control" id="raptorColor" name="raptorColor">
+                <option value="">— Не требуется —</option>
+                <option value="Чёрный (Raptor Black)">Чёрный (Raptor Black)</option>
+                <option value="Серый графит">Серый графит</option>
+                <option value="Белый">Белый</option>
+                <option value="Оливковый (Military)">Оливковый (Military)</option>
+                <option value="Песочный (Desert)">Песочный (Desert)</option>
+                <option value="Оранжевый (Signal)">Оранжевый (Signal)</option>
+                <option value="Красный">Красный</option>
+                <option value="Синий">Синий</option>
+                <option value="Индивидуальный (по RAL)">Индивидуальный (по RAL)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wheelSize">Размер колёс</label>
+              <select class="form-control" id="wheelSize" name="wheelSize">
+                <option value="">— Не выбрано —</option>
+                <option value="33 дюйма">33 дюйма</option>
+                <option value="35 дюймов">35 дюймов</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="wheelBrand">Производитель колёс</label>
+              <select class="form-control" id="wheelBrand" name="wheelBrand">
+                <option value="">— Не выбрано —</option>
+                <option value="Maxxis (Tripador / Trepador)">Maxxis (Tripador / Trepador)</option>
+                <option value="Anchee (Grandtrac MT1)">Anchee (Grandtrac MT1) — Малайзия</option>
+                <option value="Nortec (ET-500)">Nortec (ET-500) — Россия</option>
+                <option value="Comforser (CF3000)">Comforser (CF3000) — Россия</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="portalAxles">Портальные мосты</label>
+              <select class="form-control" id="portalAxles" name="portalAxles">
+                <option value="">— Не требуются —</option>
+                <option value="ПМ-150">ПМ-150 (пара)</option>
+                <option value="ПМ-200">ПМ-200 (пара)</option>
+                <option value="ПМ-250">ПМ-250 (пара)</option>
+                <option value="Гелик-М">Гелик-М (пара, премиум)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="winch">Лебедка</label>
+              <select class="form-control" id="winch" name="winch">
+                <option value="">— Не требуется —</option>
+                <option value="ComeUp DV-9">ComeUp DV-9 (9000 lbs)</option>
+                <option value="ComeUp DV-12">ComeUp DV-12 (12000 lbs)</option>
+                <option value="Warn Zeon 9">Warn Zeon 9 (9000 lbs)</option>
+                <option value="Warn Zeon 12">Warn Zeon 12 (12000 lbs)</option>
+                <option value="Ironman 9500">Ironman 9500 lbs</option>
+                <option value="Спрут 10000">«Спрут» 10000 lbs</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="suspension">Амортизаторы подвески</label>
+              <select class="form-control" id="suspension" name="suspension">
+                <option value="">— Штатная подвеска —</option>
+                <option value="Coilover">Coilover</option>
+                <option value="Bypass Shock">Bypass Shock</option>
+                <option value="Coilover с выносным бачком (Reservoir)">Coilover с выносным бачком (Reservoir)</option>
+                <option value="Long Travel">Long Travel</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="lights">Дополнительный свет</label>
+              <select class="form-control" id="lights" name="lights" multiple size="6">
+                <option value="LED-балка 20″">LED-балка 20″</option>
+                <option value="LED-балка 32″">LED-балка 32″</option>
+                <option value="LED-балка 42″">LED-балка 42″</option>
+                <option value="Светодиодные фары головного света">Светодиодные фары</option>
+                <option value="Круглые прожекторы (2 шт.)">Круглые прожекторы</option>
+                <option value="Рабочий свет в кузов">Рабочий свет</option>
+              </select>
+              <p class="muted" style="font-size:12px; margin-top:6px">Удерживайте Ctrl для выбора нескольких позиций.</p>
+            </div>
+            <div class="form-group">
+              <label for="comment">Комментарий</label>
+              <textarea class="form-control" id="comment" name="comment" placeholder="Опишите задачу или пожелания"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center">Отправить заявку</button>
+            <div class="form-success" id="form-success">Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.</div>
+          </form>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <h3 class="mb-4">Контактная информация</h3>
+          <div class="config-panel">
+            <div class="config-group">
+              <h4>Телефон</h4>
+              <p class="muted">TBD — телефон</p>
+            </div>
+            <div class="config-group">
+              <h4>Email</h4>
+              <p class="muted">TBD — email</p>
+            </div>
+            <div class="config-group">
+              <h4>Адрес производства</h4>
+              <p class="muted">TBD — адрес</p>
+            </div>
+            <div class="config-group" style="margin-bottom:0">
+              <h4>Юридическая информация</h4>
+              <p class="muted">TBD — юридическое название, ИНН/ОГРН</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> PATRIOT SWAP. Все права защищены.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>
