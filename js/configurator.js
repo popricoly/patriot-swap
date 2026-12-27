@@ -464,7 +464,20 @@ function render() {
   renderPresetUI();
   renderSpecs();
   renderSummary();
-  resolveAndSwapImage();
+
+  // Изображение меняем ТОЛЬКО при активном пресете.
+  // В режиме «Кастом» картинка остаётся от последнего выбранного пресета.
+  if (currentPreset) {
+    resolveAndSwapImage();
+  } else {
+    const loader = els.loader();
+    if (loader) loader.classList.remove('active');
+
+    const badge = els.badge();
+    const note  = els.fallbackNote();
+    if (badge) badge.hidden = true;
+    if (note)  note.hidden  = true;
+  }
 }
 
 
