@@ -68,7 +68,7 @@
               <div class="config-option" data-value="mt" data-price="0">МКПП R151F</div>
             </div>
             <p class="muted" style="font-size:13px;margin-top:12px">
-              <strong>АКПП A340E</strong> — комфорт в городе и на бездорожье, плавное переключение. <strong>МКПП R151F</strong> — полный контроль, ремонтопригодность. Под 1UZ-FE МКПП ставится через индивидуальный переходник.
+              <strong>АКПП A340E</strong> — комфорт в городе и на бездорожье. <strong>МКПП R151F</strong> — полный контроль и ремонтопригодность.
             </p>
           </div>
 
@@ -121,7 +121,7 @@
             </div>
           </div>
 
-          <!-- ЦВЕТ RAPTOR (показывается только при выборе Raptor) -->
+          <!-- ЦВЕТ RAPTOR -->
           <div class="config-group" id="raptor-color-group" style="display:none">
             <h3>Цвет покрытия Raptor</h3>
             <div class="config-options" data-group="raptorColor">
@@ -132,9 +132,6 @@
               <div class="config-option" data-value="khaki" data-price="0">Хаки</div>
               <div class="config-option" data-value="red" data-price="0">Красный</div>
             </div>
-            <p class="muted" style="font-size:13px;margin-top:12px">
-              Полиуретановое покрытие Raptor в выбранном цвете. Все цвета — одинаковая цена.
-            </p>
           </div>
 
           <!-- ЛЕБЁДКА -->
@@ -242,6 +239,19 @@
     <div class="footer-bottom"><span>© <span data-year=""></span> PATRIOT SWAP.</span></div>
   </div>
 </footer>
+
+<!-- ПЛАВАЮЩИЙ ПРОСМОТР МОДЕЛИ -->
+<div class="model-viewer" id="model-viewer">
+  <div class="model-viewer-img">
+    <button class="model-viewer-close" id="model-viewer-close" aria-label="Скрыть">×</button>
+    <img id="model-viewer-image" src="" alt="Ваша конфигурация">
+  </div>
+  <div class="model-viewer-body">
+    <span class="eyebrow">Ваша конфигурация</span>
+    <h3 id="model-viewer-title">PATRIOT STANDARD</h3>
+    <ul class="model-viewer-specs" id="model-viewer-specs"></ul>
+  </div>
+</div>
 
 <script src="js/main.js"></script>
 </body>
