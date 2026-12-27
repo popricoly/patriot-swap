@@ -434,3 +434,133 @@ body::before{
   .footer-grid{grid-template-columns:1fr}
   .footer-bottom{flex-direction:column;gap:12px;text-align:center}
 }
+
+/* ===== АНИМАЦИЯ ПОЯВЛЕНИЯ ПЛАВАЮЩЕЙ МОДЕЛИ ===== */
+.model-viewer{
+  transform:translateY(130%) scale(.96);
+  opacity:0;
+  transition:
+    transform .8s cubic-bezier(.16,1,.3,1),
+    opacity .6s ease;
+}
+.model-viewer.enter{
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+.model-viewer.hidden{
+  transform:translateY(130%) scale(.96);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Плавное появление при загрузке с задержкой */
+.model-viewer.enter{
+  transition-delay:.15s;
+}
+
+/* ---- Смена изображения: эффект перелистывания ---- */
+.model-viewer-img img{
+  transition:
+    opacity .35s ease,
+    transform .55s cubic-bezier(.16,1,.3,1),
+    filter .35s ease;
+}
+.model-viewer-img img.switching{
+  opacity:0;
+  transform:scale(1.08) translateX(12px);
+  filter:blur(6px);
+}
+.model-viewer-img img.switching-out{
+  opacity:0;
+  transform:scale(.94) translateX(-12px);
+  filter:blur(6px);
+}
+
+/* Лёгкая вспышка при смене пресета */
+.model-viewer-img::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(110deg,transparent 30%,rgba(255,107,0,.28) 50%,transparent 70%);
+  transform:translateX(-100%);
+  z-index:2;
+  pointer-events:none;
+}
+.model-viewer-img.flash::before{
+  animation:viewerFlash .7s ease;
+}
+@keyframes viewerFlash{
+  0%{transform:translateX(-100%)}
+  100%{transform:translateX(100%)}
+}
+
+/* ---- Пульсация характеристик при изменении ---- */
+.model-viewer-specs.pulse{
+  animation:specsPulse .5s ease;
+}
+@keyframes specsPulse{
+  0%{transform:translateY(0);opacity:1}
+  40%{transform:translateY(-3px);opacity:.7}
+  100%{transform:translateY(0);opacity:1}
+}
+
+/* ---- Недавно изменённая строка подсвечивается ---- */
+.model-viewer-specs li.just-changed{
+  animation:rowHighlight .9s ease;
+}
+@keyframes rowHighlight{
+  0%{background:rgba(255,107,0,.28)}
+  100%{background:transparent}
+}
+
+/* ---- Кнопка возврата просмотра ---- */
+.model-viewer-reopen{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  z-index:89;
+  display:flex;align-items:center;gap:10px;
+  padding:14px 22px;
+  background:var(--accent);
+  color:#000;
+  border:none;
+  border-radius:var(--radius);
+  font-family:var(--font-body);
+  font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 12px 40px rgba(255,107,0,.35);
+  transform:translateY(140%);
+  opacity:0;
+  transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .35s ease,background .2s;
+  pointer-events:none;
+}
+.model-viewer-reopen.show{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+.model-viewer-reopen:hover{background:var(--accent-hover)}
+.model-viewer-reopen svg{width:16px;height:16px}
+
+/* ---- Лёгкое покачивание при наведении ---- */
+.model-viewer:hover{
+  box-shadow:0 24px 70px rgba(0,0,0,.75),0 0 0 1px rgba(255,107,0,.25);
+}
+
+/* ---- Адаптив: на мобильных меньше анимации ---- */
+@media(prefers-reduced-motion:reduce){
+  .model-viewer,
+  .model-viewer-img img,
+  .model-viewer-specs,
+  .model-viewer-reopen{
+    transition:none!important;
+    animation:none!important;
+  }
+}
+
+@media(max-width:768px){
+  .model-viewer-reopen{
+    bottom:12px;right:12px;
+    padding:12px 18px;font-size:11px;
+  }
+}
