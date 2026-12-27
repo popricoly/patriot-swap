@@ -83,66 +83,74 @@ document.addEventListener('DOMContentLoaded', () => {
     const PRESETS = {
       standard: {
         base: 1500000,
-        desc: 'Базовая сборка: 5VZ-FE V6, внедорожник, колёса 33″, штатные мосты.',
+        desc: 'Базовая сборка: 5VZ-FE V6, АКПП A340E, внедорожник, колёса 33″, штатные мосты.',
         opts: {
-          engine: 'v6', body: 'suv', wheels: '33', axles: 'stock',
+          engine: 'v6', transmission: 'at', body: 'suv', wheels: '33', axles: 'stock',
           suspension: 'standard', paint: 'none', winch: 'no',
           lockers: 'none', snorkel: 'no', bumpers: 'stock', sliders: 'no',
-          lights: 'stock', roofrack: 'no', skidplate: 'no', seats: 'stock'
+          lights: 'stock', roofrack: 'no', skidplate: 'no', seats: 'stock',
+          raptorColor: 'black'
         }
       },
       pickup: {
         base: 1650000,
-        desc: 'Пикап: 5VZ-FE V6, грузовая платформа, колёса 33″, штатные мосты.',
+        desc: 'Пикап: 5VZ-FE V6, АКПП A340E, грузовая платформа, колёса 33″, штатные мосты.',
         opts: {
-          engine: 'v6', body: 'pickup', wheels: '33', axles: 'stock',
+          engine: 'v6', transmission: 'at', body: 'pickup', wheels: '33', axles: 'stock',
           suspension: 'standard', paint: 'none', winch: 'no',
           lockers: 'none', snorkel: 'no', bumpers: 'stock', sliders: 'no',
-          lights: 'stock', roofrack: 'no', skidplate: 'no', seats: 'stock'
+          lights: 'stock', roofrack: 'no', skidplate: 'no', seats: 'stock',
+          raptorColor: 'black'
         }
       },
       expedition: {
         base: 2100000,
-        desc: 'Экспедиция: 1UZ-FE V8, внедорожник, 35″, портальные мосты, Coilover, Raptor, лебёдка, блокировка задняя, шноркель, силовой передний бампер, LED-балка, багажник, защита днища.',
+        desc: 'Экспедиция: 1UZ-FE V8, АКПП A340E, внедорожник, 35″, портальные мосты, Coilover, Raptor (графит), лебёдка, блокировка задняя, шноркель, передний бампер, LED-балка, багажник, защита днища.',
         opts: {
-          engine: 'v8', body: 'suv', wheels: '35', axles: 'portal',
+          engine: 'v8', transmission: 'at', body: 'suv', wheels: '35', axles: 'portal',
           suspension: 'coilover', paint: 'raptor', winch: 'yes',
           lockers: 'rear', snorkel: 'yes', bumpers: 'front', sliders: 'no',
-          lights: 'ledbar', roofrack: 'yes', skidplate: 'yes', seats: 'stock'
+          lights: 'ledbar', roofrack: 'yes', skidplate: 'yes', seats: 'stock',
+          raptorColor: 'graphite'
         }
       },
       extreme: {
         base: 2400000,
-        desc: 'Экстремал: 1UZ-FE V8, пикап, 35″, портальные мосты, Long Travel, Raptor, лебёдка, блокировки передняя + задняя, шноркель, силовые бамперы, пороги, полный свет, багажник, защита, сиденья Recaro.',
+        desc: 'Экстремал: 1UZ-FE V8, МКПП R151F, пикап, 35″, портальные мосты, Long Travel, Raptor (оранжевый), лебёдка, блокировки передняя + задняя, шноркель, силовые бамперы, пороги, полный свет, багажник, защита, сиденья Recaro.',
         opts: {
-          engine: 'v8', body: 'pickup', wheels: '35', axles: 'portal',
+          engine: 'v8', transmission: 'mt', body: 'pickup', wheels: '35', axles: 'portal',
           suspension: 'longtravel', paint: 'raptor', winch: 'yes',
           lockers: 'front-rear', snorkel: 'yes', bumpers: 'front-rear', sliders: 'yes',
-          lights: 'full', roofrack: 'yes', skidplate: 'yes', seats: 'recaro'
+          lights: 'full', roofrack: 'yes', skidplate: 'yes', seats: 'recaro',
+          raptorColor: 'orange'
         }
       }
     };
 
     // Подписи для breakdown
     const LABELS = {
-      engine:     { v6: '5VZ-FE V6', v8: '1UZ-FE V8' },
-      body:       { suv: 'Внедорожник', pickup: 'Пикап' },
-      wheels:     { '33': 'Колёса 33″', '35': 'Колёса 35″' },
-      axles:      { stock: 'Штатные мосты', portal: 'Портальные мосты' },
-      suspension: { standard: 'Подвеска стандарт', coilover: 'Coilover', longtravel: 'Long Travel' },
-      paint:      { none: 'Без покрытия', raptor: 'Покрытие Raptor' },
-      winch:      { no: 'Без лебёдки', yes: 'Лебёдка' },
-      lockers:    { none: 'Без блокировок', rear: 'Блокировка задняя', 'front-rear': 'Блокировки передняя + задняя' },
-      snorkel:    { no: 'Без шноркеля', yes: 'Шноркель' },
-      bumpers:    { stock: 'Штатные бамперы', front: 'Передний силовой бампер', 'front-rear': 'Передний + задний силовые бамперы' },
-      sliders:    { no: 'Без порогов', yes: 'Силовые пороги' },
-      lights:     { stock: 'Штатный свет', ledbar: 'LED-балка', full: 'Балка + туманки + рабочий свет' },
-      roofrack:   { no: 'Без багажника', yes: 'Экспедиционный багажник' },
-      skidplate:  { no: 'Без защиты днища', yes: 'Стальная защита днища' },
-      seats:      { stock: 'Штатные сиденья', comfort: 'Сиденья комфорт (кожа, подогрев)', recaro: 'Сиденья Recaro' }
+      engine:       { v6: '5VZ-FE V6', v8: '1UZ-FE V8' },
+      transmission: { at: 'АКПП A340E', mt: 'МКПП R151F' },
+      body:         { suv: 'Внедорожник', pickup: 'Пикап' },
+      wheels:       { '33': 'Колёса 33″', '35': 'Колёса 35″' },
+      axles:        { stock: 'Штатные мосты', portal: 'Портальные мосты' },
+      suspension:   { standard: 'Подвеска стандарт', coilover: 'Coilover', longtravel: 'Long Travel' },
+      paint:        { none: 'Без покрытия', raptor: 'Покрытие Raptor' },
+      raptorColor:  {
+        black: 'Raptor: чёрный', graphite: 'Raptor: графит', orange: 'Raptor: оранжевый',
+        white: 'Raptor: белый', khaki: 'Raptor: хаки', red: 'Raptor: красный'
+      },
+      winch:        { no: 'Без лебёдки', yes: 'Лебёдка' },
+      lockers:      { none: 'Без блокировок', rear: 'Блокировка задняя', 'front-rear': 'Блокировки передняя + задняя' },
+      snorkel:      { no: 'Без шноркеля', yes: 'Шноркель' },
+      bumpers:      { stock: 'Штатные бамперы', front: 'Передний силовой бампер', 'front-rear': 'Передний + задний силовые бамперы' },
+      sliders:      { no: 'Без порогов', yes: 'Силовые пороги' },
+      lights:       { stock: 'Штатный свет', ledbar: 'LED-балка', full: 'Балка + туманки + рабочий свет' },
+      roofrack:     { no: 'Без багажника', yes: 'Экспедиционный багажник' },
+      skidplate:    { no: 'Без защиты днища', yes: 'Стальная защита днища' },
+      seats:        { stock: 'Штатные сиденья', comfort: 'Сиденья комфорт (кожа, подогрев)', recaro: 'Сиденья Recaro' }
     };
 
-    // Описания мостов
     const AXLES_DESC = {
       stock: 'Штатные мосты УАЗ — без изменений.',
       portal: 'Портальные мосты: увеличенный клиренс, понижающие редукторы в ступицах, ресурс и проходимость.'
@@ -172,9 +180,24 @@ document.addEventListener('DOMContentLoaded', () => {
       let sum = currentBase;
       const lines = [];
 
+      // Проверяем статус покрытия Raptor (для видимости цвета и breakdown)
+      const paintGroupEl = document.querySelector('.config-options[data-group="paint"]');
+      const paintActive = paintGroupEl ? paintGroupEl.querySelector('.config-option.active') : null;
+      const isRaptor = paintActive && paintActive.dataset.value === 'raptor';
+
+      // Показать/скрыть группу цвета Raptor
+      const raptorColorGroup = document.getElementById('raptor-color-group');
+      if (raptorColorGroup) {
+        raptorColorGroup.style.display = isRaptor ? '' : 'none';
+      }
+
+      // Пробегаем по всем группам и суммируем
       document.querySelectorAll('.config-options').forEach(group => {
         const groupKey = group.dataset.group;
         if (groupKey === 'preset') return;
+        // Пропускаем цвет Raptor, если не выбран Raptor
+        if (groupKey === 'raptorColor' && !isRaptor) return;
+
         const active = group.querySelector('.config-option.active');
         if (!active) return;
         const price = Number(active.dataset.price || 0);
@@ -189,6 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
         breakdownEl.innerHTML = lines.map(l => `<div>• ${l}</div>`).join('');
       }
 
+      // Описание мостов
       const axlesActive = document.querySelector('.config-options[data-group="axles"] .config-option.active');
       const axlesDesc = document.getElementById('axles-desc');
       if (axlesActive && axlesDesc) {
@@ -215,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    // Инициализация
     applyPreset('standard');
   }
 });
