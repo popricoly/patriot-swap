@@ -1,12 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Каталог пикапов и джипов — PATRIOT SWAP</title>
-<meta name="description" content="Модельный ряд пикапов и джипов на базе УАЗ Патриот с двигателями Toyota 1UZ-FE и 5VZ-FE. Полноэкранные фото каждой модели.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Каталог пикапов и джипов — PATRIOT SWAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
@@ -28,22 +29,14 @@
 </header>
 
 <main>
-  <section class="section" style="padding-top:160px;padding-bottom:60px">
-    <div class="container text-center">
-      <span class="eyebrow reveal">Модельный ряд</span>
-      <h2 class="headline-metal reveal">Каталог пикапов и джипов</h2>
-      <p class="muted reveal" style="max-width:640px;margin-inline:auto">Четыре модели на базе УАЗ Патриот. Прокрутите — каждая модель открывается во весь экран.</p>
-    </div>
-  </section>
-
-  <div id="catalog-models"></div>
-
-  <section class="section text-center">
+  <section class="section" style="padding-top:140px">
     <div class="container">
-      <span class="eyebrow reveal">Не нашли нужную конфигурацию?</span>
-      <h2 class="headline-metal reveal">Соберите свой Patriot</h2>
-      <p class="muted mb-8 reveal" style="max-width:600px;margin-inline:auto">Двигатель, КПП, кузов, колёса, мосты, подвеска, опции — предварительный расчёт.</p>
-      <a href="configurator.html" class="btn btn-primary reveal">Открыть конструктор</a>
+      <div class="text-center mb-8">
+        <span class="eyebrow reveal">Модельный ряд</span>
+        <h2 class="headline-metal reveal">Каталог пикапов и джипов</h2>
+        <p class="muted reveal">Четыре модели на базе УАЗ Патриот.</p>
+      </div>
+      <div class="grid grid-2" id="catalog-grid"></div>
     </div>
   </section>
 </main>
@@ -54,14 +47,13 @@
       <div><div class="logo mb-6">PATRIOT<span>SWAP</span></div><p class="muted" style="max-width:320px;font-size:14px">Производство пикапов и джипов на базе УАЗ Патриот.</p></div>
       <div><h4>Продукты</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="configurator.html">Конструктор</a></li><li><a href="gallery.html">Галерея</a></li></ul></div>
       <div><h4>Компания</h4><ul><li><a href="about.html">О нас</a></li><li><a href="production.html">Производство</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
-      <div><h4>Связь</h4><ul><li><a href="tel:">TBD</a></li><li><a href="mailto:">TBD</a></li></ul></div>
+      <div><h4>Связь</h4><ul><li><a href="tel:">TBD — телефон</a></li><li><a href="mailto:">TBD — email</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><span>© <span data-year></span> PATRIOT SWAP</span><span class="muted">Все права защищены</span></div>
+    <div class="footer-bottom"><span>© <span data-year=""></span> PATRIOT SWAP.</span></div>
   </div>
 </footer>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
-<script src="js/catalog.js"></script>
 </body>
 </html>
