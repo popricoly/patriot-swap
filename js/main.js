@@ -79,7 +79,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (configGroups.length && totalEl) {
 
-    // ---- Пресеты ----
     const PRESETS = {
       standard: {
         base: 1500000,
@@ -127,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // ---- Подписи ----
     const LABELS = {
       engine:       { v6:'5VZ-FE V6', v8:'1UZ-FE V8' },
       transmission: { at:'АКПП A340E', mt:'МКПП R151F' },
@@ -148,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
       seats:        { stock:'Штатные сиденья', comfort:'Комфорт (кожа, подогрев)', recaro:'Сиденья Recaro' }
     };
 
-    // Цвета образцов для Raptor
     const RAPTOR_HEX = {
       black:'#0d0d0d', graphite:'#3a3f44', orange:'#ff6b00',
       white:'#e8e8e8', khaki:'#5c5a3a', red:'#b3261e'
@@ -159,8 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
       portal:'Портальные мосты: увеличенный клиренс, понижающие редукторы в ступицах, ресурс и проходимость.'
     };
 
-    // ---- Изображения пресетов ----
-    // Замени на свои файлы в папке img/, например: img/uaz-pickup.jpg
     const PRESET_IMAGES = {
       standard:   'img/uaz-standard.jpg',
       pickup:     'img/uaz-pickup.jpg',
@@ -185,69 +180,40 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
-    // ---- Плавающий просмотр ----
     const viewer = document.getElementById('model-viewer');
     const viewerImg = document.getElementById('model-viewer-image');
     const viewerTitle = document.getElementById('model-viewer-title');
     const viewerSpecs = document.getElementById('model-viewer-specs');
     const viewerClose = document.getElementById('model-viewer-close');
 
-    const swapViewerImage = (src) => {
-      if (!viewerImg || viewerImg.dataset.current === src) return;
-      viewerImg.classList.add('switching');
-      setTimeout(() => {
-        viewerImg.src = src;
-        viewerImg.dataset.current = src;
-        viewerImg.onload = () => viewerImg.classList.remove('switching');
-        if (viewerImg.complete) viewerImg.classList.remove('switching');
-      }, 200);
-    };
-
-    const resolveImage = (presetKey) => {
-      // Пробуем локальный файл, при ошибке — fallback
-      const local = PRESET_IMAGES[presetKey];
-      const fallback = FALLBACK_IMAGES[presetKey];
-      return { local, fallback };
-    };
-
     const renderViewer = () => {
       if (!viewer || !viewerSpecs) return;
 
-      // Собираем текущий конфиг
       const cfg = {};
       document.querySelectorAll('.config-options').forEach(g => {
         const a = g.querySelector('.config-option.active');
         if (a) cfg[g.dataset.group] = a.dataset.value;
       });
 
-      // Заголовок
       if (viewerTitle) {
         viewerTitle.textContent = (PRESETS[currentPreset] && PRESETS[currentPreset].name) || 'PATRIOT';
       }
 
-      // Изображение
       if (viewerImg) {
-        const { local, fallback } = resolveImage(currentPreset);
+        const local = PRESET_IMAGES[currentPreset];
+        const fallback = FALLBACK_IMAGES[currentPreset] || '';
         const targetSrc = local || fallback;
         if (viewerImg.dataset.current !== targetSrc) {
-          // Пробуем локальный — если упадёт, подставим fallback
-          viewerImg.classList.add('switching');
-          setTimeout(() => {
-            viewerImg.onerror = () => {
-              viewerImg.onerror = null;
-              viewerImg.src = fallback;
-              viewerImg.dataset.current = fallback;
-              viewerImg.classList.remove('switching');
-            };
-            viewerImg.src = targetSrc;
-            viewerImg.dataset.current = targetSrc;
-            viewerImg.onload = () => viewerImg.classList.remove('switching');
-            if (viewerImg.complete && viewerImg.naturalWidth) viewerImg.classList.remove('switching');
-          }, 200);
+          viewerImg.onerror = () => {
+            viewerImg.onerror = null;
+            viewerImg.src = fallback;
+            viewerImg.dataset.current = fallback;
+          };
+          viewerImg.src = targetSrc;
+          viewerImg.dataset.current = targetSrc;
         }
       }
 
-      // Характеристики
       const rows = [];
       if (cfg.engine)       rows.push(['Двигатель', LABELS.engine[cfg.engine]]);
       if (cfg.transmission) rows.push(['Трансмиссия', LABELS.transmission[cfg.transmission]]);
@@ -283,12 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }).join('');
     };
 
-    // Закрыть просмотр
     if (viewerClose && viewer) {
       viewerClose.addEventListener('click', () => viewer.classList.add('hidden'));
     }
 
-    // ---- Обновление суммы ----
     const updateTotal = () => {
       let sum = currentBase;
       const lines = [];
@@ -320,7 +284,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const axlesDesc = document.getElementById('axles-desc');
       if (axlesActive && axlesDesc) axlesDesc.textContent = AXLES_DESC[axlesActive.dataset.value] || '';
 
-      // Обновляем плавающий просмотр
       renderViewer();
     };
 
@@ -349,15 +312,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
           group.querySelectorAll('.config-option').forEach(o => o.classList.remove('active'));
           opt.classList.add('active');
-
-          // Если пользователь вручную поменял опцию — оставляем currentPreset,
-          // но в заголовке можно показать "(кастом)"
           updateTotal();
         });
       });
     });
 
-    // Инициализация
     applyPreset('standard');
   }
 });
