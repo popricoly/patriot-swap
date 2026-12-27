@@ -3,103 +3,265 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>PATRIOT SWAP — Пикапы и джипы на базе УАЗ Патриот с V8 и V6 Toyota</title>
-  <meta name="description" content="Производство пикапов и джипов на базе УАЗ Патриот с двигателями Toyota 1UZ-FE и 5VZ-FE. АКПП/МКПП, Raptor, портальные мосты, колёса 33″/35″.">
+  <title>PATRIOT SWAP — Внедорожные пикапы на базе УАЗ Патриот с V8 и V6 Toyota</title>
+  <meta name="description" content="Переоборудование и производство внедорожных пикапов на базе УАЗ Патриот с двигателями Toyota 1UZ-FE и 5VZ-FE. АКПП/МКПП, Raptor, портальные мосты, колёса 33″/35″.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-<header class="header">
-  <div class="container header-inner">
-    <a href="index.html" class="logo">PATRIOT<span>SWAP</span></a>
-    <nav class="nav">
-      <a href="index.html">Главная</a>
-      <a href="catalog.html">Каталог</a>
-      <a href="production.html">Производство</a>
-      <a href="gallery.html">Галерея</a>
-      <a href="configurator.html">Конструктор</a>
-      <a href="about.html">О нас</a>
-      <a href="contacts.html">Контакты</a>
-      <a href="contacts.html" class="nav-cta">Заказать</a>
+  <!-- Базовые стили всего сайта (не менять) -->
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Стили новой главной страницы -->
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="page-landing">
+
+<!-- ================= HEADER ================= -->
+<header class="pat-header" id="pat-header">
+  <div class="pat-container pat-header-inner">
+
+    <a href="index.html" class="pat-logo" aria-label="PATRIOT SWAP — на главную">
+      <svg class="pat-logo-peaks" viewBox="0 0 84 22" fill="none" aria-hidden="true">
+        <path d="M2 20L18 5L28 14L40 2L52 14L62 6L82 20H2Z" fill="#ff6b00"/>
+        <path d="M18 5L22 9L18 12L14 9L18 5Z" fill="#0a0c0f"/>
+        <path d="M40 2L46 8.5L40 13L34 8.5L40 2Z" fill="#0a0c0f"/>
+      </svg>
+      <span class="pat-logo-text">
+        <span class="pat-logo-top">PATRIOT</span>
+        <span class="pat-logo-bottom">SWAP</span>
+      </span>
+    </a>
+
+    <nav class="nav pat-nav" aria-label="Основная навигация">
+      <a href="index.html" class="pat-nav-link active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1V10.5z"/></svg>
+        <span>Главная</span>
+      </a>
+      <a href="catalog.html" class="pat-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1.5-5h9L18 17M7 12V8a1 1 0 011-1h8a1 1 0 011 1v4M8 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+        <span>Каталог</span>
+      </a>
+      <a href="production.html" class="pat-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V9l6 4V9l6 4V5l6 4v12H3z"/></svg>
+        <span>Производство</span>
+      </a>
+      <a href="gallery.html" class="pat-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-5 5"/></svg>
+        <span>Галерея</span>
+      </a>
+      <a href="configurator.html" class="pat-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.3 2.3-2.1-2.1 2.4-3.2z"/></svg>
+        <span>Конструктор</span>
+      </a>
+      <a href="about.html" class="pat-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>О нас</span>
+      </a>
+      <a href="contacts.html" class="pat-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Контакты</span>
+      </a>
     </nav>
-    <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+
+    <div class="pat-header-actions">
+      <a href="contacts.html" class="pat-call-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.8 2.1z"/></svg>
+        <span>Заказать звонок</span>
+      </a>
+      <button class="burger pat-burger" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+    </div>
+
   </div>
 </header>
 
-<main>
+<main class="landing-main">
 
-  <!-- ===== HERO ===== -->
-  <section class="hero-v2">
-    <div class="hero-v2-bg"></div>
-    <div class="container">
-      <div class="hero-v2-grid">
+  <!-- ================= HERO ================= -->
+  <section class="pat-hero">
+    <div class="pat-hero-bg" aria-hidden="true"></div>
+    <div class="pat-hero-vignette" aria-hidden="true"></div>
 
-        <div class="hero-v2-content">
-          <span class="eyebrow reveal">Пикапы и джипы на базе УАЗ Патриот</span>
-          <h1 class="reveal reveal-delay-1">PATRIOT<br><em>SWAP</em></h1>
-          <p class="hero-v2-slogan reveal reveal-delay-2">
-            Устанавливаем Toyota 1UZ-FE и 5VZ-FE в УАЗ Патриот. Рама, полный привод, кузов пикап или джип, документы.
-          </p>
-          <div class="hero-v2-actions reveal reveal-delay-3">
-            <a href="catalog.html" class="btn btn-primary">
-              Каталог моделей
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    <div class="pat-container pat-hero-inner">
+
+      <div class="pat-hero-grid">
+
+        <!-- Левая колонка -->
+        <div class="pat-hero-content">
+          <h1 class="pat-hero-title reveal">
+            <span class="pat-title-metal">V8 <i>и</i> V6</span>
+            <span class="pat-title-orange">вместо штатного</span>
+          </h1>
+
+          <div class="pat-hero-sub reveal reveal-delay-1">
+            <span class="pat-sub-bar" aria-hidden="true"></span>
+            <p>Переоборудование и производство<br>внедорожных пикапов на базе УАЗ Патриот</p>
+          </div>
+
+          <div class="pat-hero-btns reveal reveal-delay-2">
+            <a href="catalog.html" class="pat-btn pat-btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3h.1a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5h.1a1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9v.1a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+              <span>Посмотреть модели</span>
             </a>
-            <a href="contacts.html" class="btn btn-outline">Заказать</a>
+            <a href="contacts.html" class="pat-btn pat-btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17l1.5-5h9L18 17M7 12V8a1 1 0 011-1h8a1 1 0 011 1v4M8 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/></svg>
+              <span>Заказать автомобиль</span>
+            </a>
           </div>
-          <div class="hero-v2-stats reveal">
-            <div class="stat"><span class="stat-num">1UZ</span><span class="stat-label">V8 4.0</span></div>
-            <div class="stat"><span class="stat-num">5VZ</span><span class="stat-label">V6 3.4</span></div>
-            <div class="stat"><span class="stat-num">33″</span><span class="stat-label">Колёса</span></div>
-            <div class="stat"><span class="stat-num">4×4</span><span class="stat-label">Привод</span></div>
+
+          <!-- Полоса характеристик -->
+          <div class="pat-specs reveal reveal-delay-2">
+            <div class="pat-spec">
+              <span class="pat-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h8a3 3 0 013 3v2H6V8zM3 13h18v4H3v-4zm4-1v-4m8 0v-2"/></svg>
+              </span>
+              <div>
+                <span class="pat-spec-label">Двигатели</span>
+                <span class="pat-spec-value">1UZ-FE / 5VZ-FE</span>
+              </div>
+            </div>
+
+            <div class="pat-spec">
+              <span class="pat-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17a8 8 0 1116 0H4zm8-8v4m0 0l3 2"/></svg>
+              </span>
+              <div>
+                <span class="pat-spec-label">Мощность</span>
+                <span class="pat-spec-value">до 300 л.с.</span>
+              </div>
+            </div>
+
+            <div class="pat-spec">
+              <span class="pat-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7v10M17 7v10M7 12h10M4 9v6M20 9v6M4 9l3-2M4 9l3 2M20 9l-3-2M20 9l-3 2"/></svg>
+              </span>
+              <div>
+                <span class="pat-spec-label">Полный</span>
+                <span class="pat-spec-value">привод 4×4</span>
+              </div>
+            </div>
+
+            <div class="pat-spec">
+              <span class="pat-spec-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8h12l1 7H5l1-7zm2 7v3m8-3v3M9 8V6h6v2"/></svg>
+              </span>
+              <div>
+                <span class="pat-spec-label">Грузоподъёмность</span>
+                <span class="pat-spec-value">до 1 тонны</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="hero-v2-image reveal reveal-delay-2">
-          <div class="hero-v2-glow"></div>
-          <img src="img/IMG_4862.jpeg" alt="УАЗ Патриот пикап" loading="eager" fetchpriority="high"
-               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?w=1600&q=80';">
-          <div class="hero-v2-tag top-left">SWAP · V8 / V6</div>
-          <div class="hero-v2-tag bottom-right">УАЗ ПАТРИОТ · 4×4</div>
+        <!-- Правая колонка: пикап -->
+        <div class="pat-hero-visual reveal reveal-delay-1" aria-hidden="true">
+          <div class="pat-hero-glow"></div>
+
+          <!--
+            Используем загруженный референс img/IMG_4862.jpeg (или IMG_4861.png) как источник
+            вырезанного по маске пикапа справа. При отсутствии — резервное фото пикапа.
+          -->
+          <div class="pat-truck-stage">
+            <img
+              class="pat-truck-img"
+              src="img/IMG_4862.jpeg"
+              alt="Внедорожный пикап УАЗ Патриот PATRIOT SWAP"
+              loading="eager"
+              fetchpriority="high"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='img/IMG_4861.png';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1600&q=85';}"
+            >
+          </div>
+
+          <span class="pat-floating-tag pat-tag-1">SWAP · V8 / V6</span>
+          <span class="pat-floating-tag pat-tag-2">УАЗ ПАТРИОТ · 4×4</span>
         </div>
 
-      </div>
-    </div>
-    <div class="hero-scroll">Прокрутите</div>
+      </div><!-- /pat-hero-grid -->
+
+      <!-- ================= 4 КАРТОЧКИ ================= -->
+      <div class="pat-cards reveal reveal-delay-2">
+
+        <a href="catalog.html" class="pat-card">
+          <div class="pat-card-bg">
+            <img src="img/uaz-pickup.jpg" alt="Каталог пикапов" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=700&q=80';">
+          </div>
+          <div class="pat-card-shade"></div>
+          <div class="pat-card-body">
+            <h3>Каталог<br>пикапов</h3>
+            <p>Выберите свой<br>идеальный проект</p>
+          </div>
+          <span class="pat-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a href="production.html" class="pat-card">
+          <div class="pat-card-bg">
+            <img src="img/workshop.jpg" alt="Наше производство" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80';">
+          </div>
+          <div class="pat-card-shade"></div>
+          <div class="pat-card-body">
+            <h3>Наше<br>производство</h3>
+            <p>Современные технологии<br>и контроль качества</p>
+          </div>
+          <span class="pat-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a href="gallery.html" class="pat-card">
+          <div class="pat-card-bg">
+            <img src="img/uaz-expedition.jpg" alt="Галерея" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=700&q=80';">
+          </div>
+          <div class="pat-card-shade"></div>
+          <div class="pat-card-body">
+            <h3>Галерея</h3>
+            <p>Реальные проекты<br>и внедорожные тесты</p>
+          </div>
+          <span class="pat-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a href="configurator.html" class="pat-card">
+          <div class="pat-card-bg">
+            <img src="img/configurator.jpg" alt="Конструктор автомобиля" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80';">
+          </div>
+          <div class="pat-card-shade"></div>
+          <div class="pat-card-body">
+            <h3>Конструктор<br>автомобиля</h3>
+            <p>Создайте свой<br>уникальный пикап</p>
+          </div>
+          <span class="pat-card-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+      </div><!-- /pat-cards -->
+
+    </div><!-- /pat-container -->
   </section>
 
-  <!-- ===== ПРЕИМУЩЕСТВА ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="text-center mb-8">
-        <span class="eyebrow reveal">Почему PATRIOT SWAP</span>
-        <h2 class="headline-metal reveal">Свап под ключ</h2>
+  <!-- ================= БРЕНДОВЫЙ НИЖНИЙ БАННЕР ================= -->
+  <section class="pat-brand-strip">
+    <div class="pat-brand-ridge" aria-hidden="true"></div>
+    <div class="pat-container pat-brand-inner">
+      <div class="pat-brand-name">
+        <span class="pat-brand-white">PATRIOT</span><span class="pat-brand-orange">SWAP</span>
       </div>
-      <div class="grid grid-3">
-        <div class="feature reveal">
-          <div class="feature-num">01</div>
-          <h3>Двигатели Toyota</h3>
-          <p>V8 1UZ-FE и V6 5VZ-FE — надёжность, ресурс, тяга на бездорожье.</p>
-        </div>
-        <div class="feature reveal reveal-delay-1">
-          <div class="feature-num">02</div>
-          <h3>Кузов пикап или джип</h3>
-          <p>Изготовление грузовой платформы или доработка закрытого кузова.</p>
-        </div>
-        <div class="feature reveal reveal-delay-2">
-          <div class="feature-num">03</div>
-          <h3>Документы ГИБДД</h3>
-          <p>Полное оформление переоборудования под ключ.</p>
-        </div>
-      </div>
+      <span class="pat-brand-divider" aria-hidden="true"></span>
+      <p class="pat-brand-slogan">БОЛЬШЕ ВОЗМОЖНОСТЕЙ<br>ДЛЯ БОЛЬШИХ ПУТЕШЕСТВИЙ</p>
     </div>
+    <span class="pat-strip-corner left" aria-hidden="true"></span>
+    <span class="pat-strip-corner right" aria-hidden="true"></span>
   </section>
 
-  <!-- ===== МОДЕЛИ ===== -->
-  <section class="section" style="background:linear-gradient(180deg,#0f1216,#0b0d10)">
+  <!-- ================= СОХРАНЁННЫЙ БЛОК МОДЕЛЕЙ (js/data.js) ================= -->
+  <section class="section pat-models-section">
     <div class="container">
       <div class="text-center mb-8">
         <span class="eyebrow reveal">Модельный ряд</span>
@@ -107,44 +269,26 @@
       </div>
       <div class="grid grid-2" id="featured-models"></div>
       <div class="text-center mt-8">
-        <a href="catalog.html" class="btn btn-outline">Весь каталог</a>
+        <a href="catalog.html" class="pat-btn pat-btn-outline">Весь каталог</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== ПРОИЗВОДСТВО ===== -->
-  <section class="section">
-    <div class="container">
-      <div class="grid grid-2" style="align-items:center;gap:64px">
-        <div class="reveal">
-          <span class="eyebrow">Производство</span>
-          <h2 class="headline-metal">Свап, кузов, документы</h2>
-          <p class="muted mb-6">Полный цикл: демонтаж ЗМЗ-409, установка Toyota 1UZ-FE или 5VZ-FE, интеграция с АКПП или МКПП, кузов пикап или джип, оформление.</p>
-          <a href="production.html" class="btn btn-primary">Подробнее о процессе</a>
-        </div>
-        <div class="reveal reveal-delay-1">
-          <img src="img/workshop.jpg" alt="Производственный цех"
-               style="border-radius:4px;border:1px solid var(--border)"
-               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80';">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA ===== -->
-  <section class="section">
+  <!-- ================= CTA ================= -->
+  <section class="section pat-cta-section">
     <div class="container text-center">
       <span class="eyebrow reveal">Готовы к проекту?</span>
       <h2 class="headline-metal reveal">Соберите свой Patriot</h2>
       <p class="muted mb-8 reveal" style="max-width:600px;margin-inline:auto">
         Выберите двигатель, КПП, кузов, колёса, мосты, подвеску и опции — получите предварительный расчёт.
       </p>
-      <a href="configurator.html" class="btn btn-primary reveal">Открыть конструктор</a>
+      <a href="configurator.html" class="pat-btn pat-btn-primary reveal">Открыть конструктор</a>
     </div>
   </section>
 
 </main>
 
+<!-- ================= FOOTER ================= -->
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
