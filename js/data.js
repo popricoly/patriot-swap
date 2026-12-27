@@ -7,7 +7,7 @@ window.APP_DATA = {
       donor: 'Toyota 1UZ-FE 4.0 V8',
       shortDesc: 'Рама, полный привод, кузов пикап. АКПП A340E, покрытие Raptor.',
       priceFrom: 'от 1 850 000 ₽',
-      image: img/uaz-pickup-v6.jpg
+      image:
     },
     {
       id: 'suv-v6',
@@ -16,7 +16,7 @@ window.APP_DATA = {
       donor: 'Toyota 5VZ-FE 3.4 V6',
       shortDesc: 'Закрытый кузов, МКПП R151F, усиленная рама, колёса 33″.',
       priceFrom: 'от 1 650 000 ₽',
-      image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200&q=80'
+      image:  img/uaz-pickup-v6.jpg
     },
     {
       id: 'pickup-v6',
