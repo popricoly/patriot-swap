@@ -7,7 +7,7 @@
   <meta name="description" content="Производство пикапов и джипов на базе УАЗ Патриот с двигателями Toyota 1UZ-FE и 5VZ-FE. АКПП/МКПП, Raptor, портальные мосты, колёса 33″/35″.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -30,34 +30,90 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-video" style="background-image:url('https://images.unsplash.com/photo-1590362891991-f776e747a588?w=1920&q=80')"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero-v2">
+    <div class="hero-v2-bg"></div>
     <div class="container">
-      <div class="hero-content">
-        <span class="eyebrow reveal">Пикапы и джипы на базе УАЗ Патриот</span>
-        <h1 class="reveal reveal-delay-1">V8 и V6 <em>вместо штатного</em></h1>
-        <p class="hero-slogan reveal reveal-delay-2">Устанавливаем Toyota 1UZ-FE и 5VZ-FE в УАЗ Патриот. Рама, полный привод, кузов пикап или джип, документы.</p>
-        <div class="hero-actions reveal reveal-delay-3">
-          <a href="catalog.html" class="btn btn-primary">Посмотреть модели <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="contacts.html" class="btn btn-outline">Заказать автомобиль</a>
+      <div class="hero-v2-grid">
+
+        <div class="hero-v2-content">
+          <span class="eyebrow reveal">Пикапы и джипы на базе УАЗ Патриот</span>
+          <h1 class="reveal reveal-delay-1">PATRIOT<br><em>SWAP</em></h1>
+          <p class="hero-v2-slogan reveal reveal-delay-2">
+            Устанавливаем Toyota 1UZ-FE и 5VZ-FE в УАЗ Патриот. Рама, полный привод, кузов пикап или джип, документы.
+          </p>
+          <div class="hero-v2-actions reveal reveal-delay-3">
+            <a href="catalog.html" class="btn btn-primary">
+              Каталог моделей
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="contacts.html" class="btn btn-outline">Заказать</a>
+          </div>
+          <div class="hero-v2-stats reveal">
+            <div class="stat"><span class="stat-num">1UZ</span><span class="stat-label">V8 4.0</span></div>
+            <div class="stat"><span class="stat-num">5VZ</span><span class="stat-label">V6 3.4</span></div>
+            <div class="stat"><span class="stat-num">33″</span><span class="stat-label">Колёса</span></div>
+            <div class="stat"><span class="stat-num">4×4</span><span class="stat-label">Привод</span></div>
+          </div>
         </div>
+
+        <div class="hero-v2-image reveal reveal-delay-2">
+          <div class="hero-v2-glow"></div>
+          <img src="img/IMG_4861.png" alt="УАЗ Патриот пикап" loading="eager" fetchpriority="high"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?w=1600&q=80';">
+          <div class="hero-v2-tag top-left">SWAP · V8 / V6</div>
+          <div class="hero-v2-tag bottom-right">УАЗ ПАТРИОТ · 4×4</div>
+        </div>
+
       </div>
     </div>
     <div class="hero-scroll">Прокрутите</div>
   </section>
 
+  <!-- ===== ПРЕИМУЩЕСТВА ===== -->
   <section class="section">
+    <div class="container">
+      <div class="text-center mb-8">
+        <span class="eyebrow reveal">Почему PATRIOT SWAP</span>
+        <h2 class="headline-metal reveal">Свап под ключ</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="feature reveal">
+          <div class="feature-num">01</div>
+          <h3>Двигатели Toyota</h3>
+          <p>V8 1UZ-FE и V6 5VZ-FE — надёжность, ресурс, тяга на бездорожье.</p>
+        </div>
+        <div class="feature reveal reveal-delay-1">
+          <div class="feature-num">02</div>
+          <h3>Кузов пикап или джип</h3>
+          <p>Изготовление грузовой платформы или доработка закрытого кузова.</p>
+        </div>
+        <div class="feature reveal reveal-delay-2">
+          <div class="feature-num">03</div>
+          <h3>Документы ГИБДД</h3>
+          <p>Полное оформление переоборудования под ключ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== МОДЕЛИ ===== -->
+  <section class="section" style="background:linear-gradient(180deg,#0f1216,#0b0d10)">
     <div class="container">
       <div class="text-center mb-8">
         <span class="eyebrow reveal">Модельный ряд</span>
         <h2 class="headline-metal reveal">Наши пикапы и джипы</h2>
       </div>
       <div class="grid grid-2" id="featured-models"></div>
-      <div class="text-center mt-8"><a href="catalog.html" class="btn btn-outline">Весь каталог</a></div>
+      <div class="text-center mt-8">
+        <a href="catalog.html" class="btn btn-outline">Весь каталог</a>
+      </div>
     </div>
   </section>
 
-  <section class="section" style="background:linear-gradient(180deg,#0f1216,#0b0d10)">
+  <!-- ===== ПРОИЗВОДСТВО ===== -->
+  <section class="section">
     <div class="container">
       <div class="grid grid-2" style="align-items:center;gap:64px">
         <div class="reveal">
@@ -67,20 +123,26 @@
           <a href="production.html" class="btn btn-primary">Подробнее о процессе</a>
         </div>
         <div class="reveal reveal-delay-1">
-          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80" alt="Цех" style="border-radius:4px;border:1px solid var(--border)">
+          <img src="img/workshop.jpg" alt="Производственный цех"
+               style="border-radius:4px;border:1px solid var(--border)"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200&q=80';">
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ===== CTA ===== -->
   <section class="section">
     <div class="container text-center">
       <span class="eyebrow reveal">Готовы к проекту?</span>
       <h2 class="headline-metal reveal">Соберите свой Patriot</h2>
-      <p class="muted mb-8 reveal" style="max-width:600px;margin-inline:auto">Выберите двигатель, КПП, кузов, колёса, мосты, подвеску и опции — получите предварительный расчёт.</p>
+      <p class="muted mb-8 reveal" style="max-width:600px;margin-inline:auto">
+        Выберите двигатель, КПП, кузов, колёса, мосты, подвеску и опции — получите предварительный расчёт.
+      </p>
       <a href="configurator.html" class="btn btn-primary reveal">Открыть конструктор</a>
     </div>
   </section>
+
 </main>
 
 <footer class="footer">
