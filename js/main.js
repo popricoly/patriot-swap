@@ -1,17 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Бургер-меню
   const burger = document.querySelector('.burger');
   const nav = document.querySelector('.nav');
   if (burger && nav) {
     burger.addEventListener('click', () => nav.classList.toggle('open'));
   }
 
-  // Год в футере
   document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = new Date().getFullYear();
   });
 
-  // Анимация появления при прокрутке
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -23,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // Рендер моделей на главной
+  // ===== РЕНДЕР МОДЕЛЕЙ НА ГЛАВНОЙ =====
   const featured = document.getElementById('featured-models');
   if (featured && window.APP_DATA) {
     featured.innerHTML = window.APP_DATA.models.slice(0, 4).map(m => `
@@ -41,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="muted" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase">Цена от</div>
               <div class="price-value">${m.priceFrom}</div>
             </div>
-            <a href="model.html?id=${m.id}" class="btn btn-outline" style="padding:12px 20px;font-size:12px">Подробнее</a>
+            <a href="contacts.html" class="btn btn-outline" style="padding:12px 20px;font-size:12px">Заказать</a>
           </div>
         </div>
       </article>
@@ -49,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     featured.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
 
-  // Рендер каталога
+  // ===== РЕНДЕР КАТАЛОГА =====
   const catalog = document.getElementById('catalog-grid');
   if (catalog && window.APP_DATA) {
     catalog.innerHTML = window.APP_DATA.models.map(m => `
@@ -67,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <div class="muted" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase">Цена от</div>
               <div class="price-value">${m.priceFrom}</div>
             </div>
-            <a href="model.html?id=${m.id}" class="btn btn-outline" style="padding:12px 20px;font-size:12px">Подробнее</a>
+            <a href="contacts.html" class="btn btn-outline" style="padding:12px 20px;font-size:12px">Заказать</a>
           </div>
         </div>
       </article>
@@ -75,26 +72,126 @@ document.addEventListener('DOMContentLoaded', () => {
     catalog.querySelectorAll('.reveal').forEach(el => io.observe(el));
   }
 
-  // Конфигуратор (простой расчёт)
-  const configOptions = document.querySelectorAll('.config-option');
+  // ===== КОНФИГУРАТОР =====
+  const configGroups = document.querySelectorAll('.config-options');
   const totalEl = document.getElementById('config-total');
-  if (configOptions.length && totalEl) {
-    const basePrice = 1500000;
-    const updateTotal = () => {
-      let sum = basePrice;
-      document.querySelectorAll('.config-option.active').forEach(opt => {
-        sum += Number(opt.dataset.price || 0);
-      });
-      totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+  const breakdownEl = document.getElementById('config-breakdown');
+
+  if (configGroups.length && totalEl) {
+    // Пресеты модификаций: базовая цена + предустановленные опции
+    const PRESETS = {
+      standard: {
+        base: 1500000,
+        desc: 'Базовая сборка: 5VZ-FE V6, внедорожник, колёса 33″, штатные мосты.',
+        opts: { engine: 'v6', body: 'suv', wheels: '33', axles: 'stock', suspension: 'standard', paint: 'none', winch: 'no' }
+      },
+      pickup: {
+        base: 1650000,
+        desc: 'Пикап: 5VZ-FE V6, грузовая платформа, колёса 33″, штатные мосты.',
+        opts: { engine: 'v6', body: 'pickup', wheels: '33', axles: 'stock', suspension: 'standard', paint: 'none', winch: 'no' }
+      },
+      expedition: {
+        base: 2100000,
+        desc: 'Экспедиция: 1UZ-FE V8, внедорожник, колёса 35″, портальные мосты, Raptor, лебёдка.',
+        opts: { engine: 'v8', body: 'suv', wheels: '35', axles: 'portal', suspension: 'coilover', paint: 'raptor', winch: 'yes' }
+      },
+      extreme: {
+        base: 2400000,
+        desc: 'Экстремал: 1UZ-FE V8, пикап, колёса 35″, портальные мосты, Long Travel, Raptor, лебёдка.',
+        opts: { engine: 'v8', body: 'pickup', wheels: '35', axles: 'portal', suspension: 'longtravel', paint: 'raptor', winch: 'yes' }
+      }
     };
-    configOptions.forEach(opt => {
-      opt.addEventListener('click', () => {
-        const group = opt.closest('.config-options');
-        group.querySelectorAll('.config-option').forEach(o => o.classList.remove('active'));
-        opt.classList.add('active');
-        updateTotal();
+
+    // Подписи для breakdown
+    const LABELS = {
+      engine: { v6: '5VZ-FE V6', v8: '1UZ-FE V8' },
+      body: { suv: 'Внедорожник', pickup: 'Пикап' },
+      wheels: { '33': 'Колёса 33″', '35': 'Колёса 35″' },
+      axles: { stock: 'Штатные мосты', portal: 'Портальные мосты' },
+      suspension: { standard: 'Подвеска стандарт', coilover: 'Coilover', longtravel: 'Long Travel' },
+      paint: { none: 'Без покрытия', raptor: 'Покрытие Raptor' },
+      winch: { no: 'Без лебёдки', yes: 'Лебёдка' }
+    };
+
+    // Описание мостов
+    const AXLES_DESC = {
+      stock: 'Штатные мосты УАЗ — без изменений.',
+      portal: 'Портальные мосты: увеличенный клиренс, понижающие редукторы в ступицах, ресурс и проходимость.'
+    };
+
+    let currentBase = PRESETS.standard.base;
+
+    // Установить активную опцию в группе
+    const setActive = (group, value) => {
+      const container = document.querySelector(`.config-options[data-group="${group}"]`);
+      if (!container) return;
+      container.querySelectorAll('.config-option').forEach(o => {
+        o.classList.toggle('active', o.dataset.value === value);
+      });
+    };
+
+    // Применить пресет
+    const applyPreset = (presetKey) => {
+      const preset = PRESETS[presetKey];
+      if (!preset) return;
+      currentBase = preset.base;
+      Object.entries(preset.opts).forEach(([group, value]) => setActive(group, value));
+      const descEl = document.getElementById('preset-desc');
+      if (descEl) descEl.textContent = preset.desc;
+      updateTotal();
+    };
+
+    // Пересчёт
+    const updateTotal = () => {
+      let sum = currentBase;
+      const lines = [];
+
+      document.querySelectorAll('.config-options').forEach(group => {
+        const groupKey = group.dataset.group;
+        if (groupKey === 'preset') return;
+        const active = group.querySelector('.config-option.active');
+        if (!active) return;
+        const price = Number(active.dataset.price || 0);
+        sum += price;
+        const label = (LABELS[groupKey] && LABELS[groupKey][active.dataset.value]) || active.dataset.value;
+        lines.push(label + (price > 0 ? ` <span style="color:var(--accent)">+${price.toLocaleString('ru-RU')} ₽</span>` : ''));
+      });
+
+      totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML = lines.map(l => `<div>• ${l}</div>`).join('');
+      }
+
+      // Описание мостов
+      const axlesActive = document.querySelector('.config-options[data-group="axles"] .config-option.active');
+      const axlesDesc = document.getElementById('axles-desc');
+      if (axlesActive && axlesDesc) {
+        axlesDesc.textContent = AXLES_DESC[axlesActive.dataset.value] || '';
+      }
+    };
+
+    // Обработчик клика
+    configGroups.forEach(group => {
+      group.querySelectorAll('.config-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const groupKey = group.dataset.group;
+
+          if (groupKey === 'preset') {
+            group.querySelectorAll('.config-option').forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+            applyPreset(opt.dataset.value);
+            return;
+          }
+
+          group.querySelectorAll('.config-option').forEach(o => o.classList.remove('active'));
+          opt.classList.add('active');
+          updateTotal();
+        });
       });
     });
-    updateTotal();
+
+    // Инициализация
+    applyPreset('standard');
   }
 });
