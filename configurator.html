@@ -37,7 +37,7 @@
       <div class="config-grid">
         <div>
 
-          <!-- ВЫБОР МОДИФИКАЦИИ (пресеты) -->
+          <!-- МОДИФИКАЦИЯ (пресеты) -->
           <div class="config-group reveal">
             <h3>Модификация</h3>
             <div class="config-options" data-group="preset">
@@ -118,13 +118,89 @@
             </div>
           </div>
 
+          <!-- НОВОЕ: БЛОКИРОВКИ -->
+          <div class="config-group reveal">
+            <h3>Блокировки дифференциалов</h3>
+            <div class="config-options" data-group="lockers">
+              <div class="config-option active" data-value="none" data-price="0">Без блокировок</div>
+              <div class="config-option" data-value="rear" data-price="90000">Задняя</div>
+              <div class="config-option" data-value="front-rear" data-price="170000">Передняя + задняя</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: ШНОРКЕЛЬ -->
+          <div class="config-group reveal">
+            <h3>Шноркель</h3>
+            <div class="config-options" data-group="snorkel">
+              <div class="config-option active" data-value="no" data-price="0">Без шноркеля</div>
+              <div class="config-option" data-value="yes" data-price="35000">Установлен</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: БАМПЕРЫ -->
+          <div class="config-group reveal">
+            <h3>Силовые бамперы</h3>
+            <div class="config-options" data-group="bumpers">
+              <div class="config-option active" data-value="stock" data-price="0">Штатные</div>
+              <div class="config-option" data-value="front" data-price="65000">Передний силовой</div>
+              <div class="config-option" data-value="front-rear" data-price="120000">Передний + задний</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: ПОРОГИ -->
+          <div class="config-group reveal">
+            <h3>Силовые пороги</h3>
+            <div class="config-options" data-group="sliders">
+              <div class="config-option active" data-value="no" data-price="0">Без порогов</div>
+              <div class="config-option" data-value="yes" data-price="45000">Установлены</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: СВЕТ -->
+          <div class="config-group reveal">
+            <h3>Дополнительный свет</h3>
+            <div class="config-options" data-group="lights">
+              <div class="config-option active" data-value="stock" data-price="0">Штатный</div>
+              <div class="config-option" data-value="ledbar" data-price="40000">LED-балка</div>
+              <div class="config-option" data-value="full" data-price="75000">Балка + туманки + рабочий свет</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: БАГАЖНИК -->
+          <div class="config-group reveal">
+            <h3>Экспедиционный багажник</h3>
+            <div class="config-options" data-group="roofrack">
+              <div class="config-option active" data-value="no" data-price="0">Без багажника</div>
+              <div class="config-option" data-value="yes" data-price="90000">Установлен</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: ЗАЩИТА ДНИЩА -->
+          <div class="config-group reveal">
+            <h3>Защита днища</h3>
+            <div class="config-options" data-group="skidplate">
+              <div class="config-option active" data-value="no" data-price="0">Без защиты</div>
+              <div class="config-option" data-value="yes" data-price="35000">Стальная защита</div>
+            </div>
+          </div>
+
+          <!-- НОВОЕ: СИДЕНЬЯ -->
+          <div class="config-group reveal">
+            <h3>Сиденья</h3>
+            <div class="config-options" data-group="seats">
+              <div class="config-option active" data-value="stock" data-price="0">Штатные</div>
+              <div class="config-option" data-value="comfort" data-price="120000">Комфорт (кожа, подогрев)</div>
+              <div class="config-option" data-value="recaro" data-price="220000">Recaro (спортивные)</div>
+            </div>
+          </div>
+
         </div>
 
         <!-- СВОДКА -->
         <aside class="config-summary reveal">
           <span class="eyebrow">Предварительный расчёт</span>
           <div class="total" id="config-total">1 500 000 ₽</div>
-          <div id="config-breakdown" class="muted" style="font-size:13px;line-height:1.7;margin-bottom:20px"></div>
+          <div id="config-breakdown" class="muted" style="font-size:13px;line-height:1.7;margin-bottom:20px;max-height:340px;overflow-y:auto"></div>
           <p class="muted" style="font-size:13px">Итоговая стоимость зависит от состояния донора и дополнительных работ.</p>
           <a href="contacts.html" class="btn btn-primary" style="width:100%;margin-top:20px">Оставить заявку</a>
         </aside>
