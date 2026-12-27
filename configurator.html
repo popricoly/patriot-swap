@@ -1,12 +1,13 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Конструктор — PATRIOT SWAP</title>
-<meta name="description" content="Соберите пикап или джип на базе УАЗ Патриот: двигатель, КПП, кузов, колёса, мосты, подвеска, покрытие Raptor.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Конструктор — PATRIOT SWAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
@@ -28,22 +29,53 @@
 </header>
 
 <main>
-  <section class="section" style="padding-top:160px">
+  <section class="section" style="padding-top:140px">
     <div class="container">
-      <div class="text-center mb-8">
-        <span class="eyebrow reveal">Конструктор</span>
-        <h2 class="headline-metal reveal">Соберите свой Patriot</h2>
-        <p class="muted reveal" style="max-width:640px;margin-inline:auto">Двигатель, КПП, кузов, комплектация, Raptor, колёса, мосты, лебёдка, свет, подвеска — стоимость пересчитается автоматически.</p>
-      </div>
+      <span class="eyebrow reveal">Конструктор</span>
+      <h2 class="headline-metal reveal mb-8">Соберите свой Patriot</h2>
       <div class="config-grid">
-        <div class="config-panel" id="config-panel"></div>
-        <aside class="config-summary" id="config-summary">
-          <h3>Ваш проект</h3>
-          <div id="summary-lines"></div>
-          <div class="summary-total"><span>Итого</span><span class="value" id="summary-total">0 ₽</span></div>
-          <p class="muted" style="font-size:12px;margin-bottom:20px">Предварительный расчёт. Точная стоимость — после согласования ТЗ.</p>
-          <button class="btn btn-primary" id="send-request" style="width:100%;justify-content:center">Отправить заявку на расчёт</button>
-          <div class="form-success" id="config-success">Заявка отправлена. Мы свяжемся с вами.</div>
+        <div>
+          <div class="config-group reveal">
+            <h3>Двигатель</h3>
+            <div class="config-options">
+              <div class="config-option active" data-price="0">5VZ-FE V6</div>
+              <div class="config-option" data-price="200000">1UZ-FE V8</div>
+            </div>
+          </div>
+          <div class="config-group reveal">
+            <h3>Кузов</h3>
+            <div class="config-options">
+              <div class="config-option active" data-price="0">Внедорожник</div>
+              <div class="config-option" data-price="150000">Пикап</div>
+            </div>
+          </div>
+          <div class="config-group reveal">
+            <h3>Колёса</h3>
+            <div class="config-options">
+              <div class="config-option active" data-price="0">33″</div>
+              <div class="config-option" data-price="80000">35″</div>
+            </div>
+          </div>
+          <div class="config-group reveal">
+            <h3>Мосты</h3>
+            <div class="config-options">
+              <div class="config-option active" data-price="0">Штатные</div>
+              <div class="config-option" data-price="350000">Портальные</div>
+            </div>
+          </div>
+          <div class="config-group reveal">
+            <h3>Покрытие</h3>
+            <div class="config-options">
+              <div class="config-option active" data-price="0">Без покрытия</div>
+              <div class="config-option" data-price="120000">Raptor</div>
+            </div>
+          </div>
+        </div>
+        <aside class="config-summary reveal">
+          <span class="eyebrow">Предварительный расчёт</span>
+          <div class="total" id="config-total">1 500 000 ₽</div>
+          <p class="muted" style="font-size:13px">Итоговая стоимость зависит от состояния донора и дополнительных работ.</p>
+          <a href="contacts.html" class="btn btn-primary" style="width:100%;margin-top:20px">Оставить заявку</a>
         </aside>
       </div>
     </div>
@@ -52,12 +84,10 @@
 
 <footer class="footer">
   <div class="container">
-    <div class="footer-bottom"><span>© <span data-year></span> PATRIOT SWAP</span><span class="muted">Все права защищены</span></div>
+    <div class="footer-bottom"><span>© <span data-year=""></span> PATRIOT SWAP.</span></div>
   </div>
 </footer>
 
-<script src="js/data.js"></script>
 <script src="js/main.js"></script>
-<script src="js/configurator.js"></script>
 </body>
 </html>
