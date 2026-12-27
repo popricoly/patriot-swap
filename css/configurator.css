@@ -128,7 +128,7 @@
 /* ================= ХАРАКТЕРИСТИКИ ================= */
 .cfg-live-specs{
   display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-columns:repeat(8,minmax(0,1fr));
   gap:8px;
   margin-top:14px;
   padding:12px;
@@ -175,9 +175,93 @@
   text-transform:uppercase;
   letter-spacing:.06em;
   color:#fff;
-  margin-bottom:20px;
+  margin-bottom:14px;
 }
 
+/* ================= ПРЕСЕТЫ МОДИФИКАЦИЙ ================= */
+.cfg-current-preset{
+  margin:0 0 18px;
+  font-family:var(--font-body);
+  font-size:12px;
+  letter-spacing:.04em;
+  color:var(--muted);
+}
+.cfg-current-preset strong{
+  color:var(--accent);
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  margin-left:4px;
+}
+
+.cfg-presets{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:22px;
+  padding-bottom:22px;
+  border-bottom:1px solid var(--border);
+}
+
+.cfg-preset{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:14px 14px 14px 16px;
+  background:rgba(0,0,0,.35);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-align:left;
+  cursor:pointer;
+  color:var(--text);
+  font-family:var(--font-body);
+  transition:all .22s ease;
+  overflow:hidden;
+}
+.cfg-preset::before{
+  content:'';
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:3px;
+  background:var(--border);
+  transition:background .22s ease;
+}
+.cfg-preset:hover{
+  border-color:var(--accent);
+  transform:translateY(-1px);
+}
+.cfg-preset:hover::before{
+  background:var(--accent);
+}
+.cfg-preset.active{
+  background:linear-gradient(180deg,rgba(255,107,0,.14),rgba(255,107,0,.04));
+  border-color:var(--accent);
+  box-shadow:0 6px 20px rgba(255,107,0,.18);
+}
+.cfg-preset.active::before{
+  background:var(--accent);
+}
+
+.cfg-preset-name{
+  font-family:var(--font-display);
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:#fff;
+  line-height:1.1;
+}
+.cfg-preset.active .cfg-preset-name{
+  color:var(--accent);
+}
+.cfg-preset-desc{
+  font-size:11px;
+  line-height:1.35;
+  color:var(--muted);
+}
+
+/* ================= ГРУППЫ ОПЦИЙ ================= */
 .cfg-group{ margin-bottom:18px; }
 .cfg-group h3{
   font-family:var(--font-body);
@@ -469,6 +553,10 @@
 }
 
 /* ================= АДАПТИВ ================= */
+@media(max-width:1200px){
+  .cfg-live-specs{ grid-template-columns:repeat(4,1fr); }
+}
+
 @media(max-width:1024px){
   .cfg-container{
     grid-template-columns:1fr;
@@ -478,7 +566,7 @@
     position:static;
   }
   .cfg-live-specs{
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(4,1fr);
   }
 }
 
@@ -505,8 +593,15 @@
   }
   .cfg-panel-title{
     font-size:1.15rem;
-    margin-bottom:16px;
+    margin-bottom:14px;
   }
+  .cfg-presets{
+    grid-template-columns:1fr;
+  }
+  .cfg-preset{
+    padding:12px 12px 12px 14px;
+  }
+  .cfg-preset-name{ font-size:.94rem; }
   .cfg-group{ margin-bottom:16px; }
   .cfg-options button{
     padding:9px 12px;
