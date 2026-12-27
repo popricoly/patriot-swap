@@ -1,35 +1,24 @@
 /* =========================================================
-   PATRIOT SWAP — 2D CONFIGURATOR
+   PATRIOT SWAP — 2D-КОНФИГУРАТОР
+   Подключение базового IMG_4869.png + система вариантов
    =========================================================
 
-   ✏ РЕДАКТИРУЙТЕ ЦЕНЫ И ХАРАКТЕРИСТИКИ ЗДЕСЬ ↓↓↓
+   ✏ РЕДАКТИРУЙТЕ ЦЕНЫ И ХАРАКТЕРИСТИКИ ЗДЕСЬ
    ========================================================= */
 
 const CONFIG = {
 
-  /* ---- Базовая цена донора ---- */
-  basePrice: 0,   // 0 = показываем только «доплату за опции»
+  /* Базовое имя файла (без .png). Файлы-варианты строятся от него. */
+  baseImage: 'IMG_4869',
+
+  /* Базовая цена донора (0 = показываем только доплату за опции) */
+  basePrice: 0,
 
   /* ---- Двигатели ---- */
   engines: {
-    stock: {
-      name: 'ЗМЗ-409',
-      volume: '2.7 л / I4',
-      power: '128 л.с.',
-      price: 0
-    },
-    v6: {
-      name: 'Toyota 5VZ-FE',
-      volume: '3.4 л / V6',
-      power: '185 л.с.',
-      price: 150000
-    },
-    v8: {
-      name: 'Toyota 1UZ-FE',
-      volume: '4.0 л / V8',
-      power: '260 л.с.',
-      price: 200000
-    }
+    stock: { name: 'ЗМЗ-409',        volume: '2.7 л / I4', power: '128 л.с.', price: 0 },
+    v6:    { name: 'Toyota 5VZ-FE',  volume: '3.4 л / V6', power: '185 л.с.', price: 150000 },
+    v8:    { name: 'Toyota 1UZ-FE',  volume: '4.0 л / V8', power: '260 л.с.', price: 200000 }
   },
 
   /* ---- Цвета кузова ---- */
@@ -47,22 +36,15 @@ const CONFIG = {
   /* ---- Колёса ---- */
   wheels: {
     '33': { name: '33″', price: 0 },
-    '35': { name: '35″', price: 80000 }
-  },
-
-  /* ---- Диски ---- */
-  discs: {
-    black:  { name: 'Чёрные',   price: 0 },
-    silver: { name: 'Серебро',  price: 0 },
-    bronze: { name: 'Бронза',   price: 30000 },
-    white:  { name: 'Белые',    price: 30000 }
+    '35': { name: '35″', price: 80000 },
+    '37': { name: '37″', price: 180000 }
   },
 
   /* ---- Подвеска ---- */
   suspension: {
-    standard:   { name: 'Стандарт',          liftPx: 0,  price: 0 },
-    coilover:   { name: 'Coilover +40 мм',   liftPx: 22, price: 120000 },
-    longtravel: { name: 'Long Travel +80 мм',liftPx: 44, price: 280000 }
+    standard:   { name: 'Стандарт',           price: 0 },
+    coilover:   { name: 'Coilover +40 мм',    price: 120000 },
+    longtravel: { name: 'Long Travel +80 мм', price: 280000 }
   },
 
   /* ---- Бампер ---- */
@@ -85,64 +67,36 @@ const CONFIG = {
 
 
 /* ---------------------------------------------------------
-   Список слоёв (для проверки загрузки)
+   Состояние по умолчанию
    --------------------------------------------------------- */
-const REQUIRED_LAYERS = [
-  'img/layers/shadow.png',
-  'img/layers/suspension-coilover.png',
-  'img/layers/suspension-long.png',
-  'img/layers/body-mask.png',
-  'img/layers/body-shade.png',
-  'img/layers/windows.png',
-  'img/layers/details.png',
-  'img/layers/bumper-stock.png',
-  'img/layers/bumper-armored.png',
-  'img/layers/winch.png',
-  'img/layers/tires-33.png',
-  'img/layers/tires-35.png',
-  'img/layers/discs-black.png',
-  'img/layers/discs-silver.png',
-  'img/layers/discs-bronze.png',
-  'img/layers/discs-white.png'
-];
-
-
-/* ---------------------------------------------------------
-   Состояние
-   --------------------------------------------------------- */
-const state = {
+const DEFAULT_STATE = {
   engine: 'stock',
   bodyColor: 'black',
   wheels: '33',
-  discs: 'black',
   suspension: 'standard',
   bumper: 'stock',
   winch: 'no'
 };
 
+let state = { ...DEFAULT_STATE };
+
 
 /* ---------------------------------------------------------
-   Утилиты
+   DOM-хелперы
    --------------------------------------------------------- */
 const $ = (id) => document.getElementById(id);
 
 const els = {
-  car:          () => $('cfg-car'),
-  shadow:       () => $('layer-shadow'),
-  suspension:   () => $('layer-suspension'),
-  bodyColor:    () => $('layer-body-color'),
-  bodyShade:    () => $('layer-body-shade'),
-  windows:      () => $('layer-windows'),
-  details:      () => $('layer-details'),
-  bumperStock:  () => $('layer-bumper-stock'),
-  bumperArmored:() => $('layer-bumper-armored'),
-  winch:        () => $('layer-winch'),
-  tires:        () => $('layer-tires'),
-  discs:        () => $('layer-discs'),
+  image:        () => $('cfg-car-image'),
+  loader:       () => $('cfg-loader'),
+  badge:        () => $('cfg-variant-badge'),
+  fallbackNote: () => $('cfg-fallback-note'),
   specEngine:   () => $('spec-engine'),
-  specPower:    () => $('spec-power'),
   specWheels:   () => $('spec-wheels'),
   specSusp:     () => $('spec-suspension'),
+  specBumper:   () => $('spec-bumper'),
+  specWinch:    () => $('spec-winch'),
+  specPower:    () => $('spec-power'),
   summaryRows:  () => $('cfg-summary-rows'),
   total:        () => $('cfg-total'),
   toast:        () => $('cfg-toast'),
@@ -152,88 +106,148 @@ const els = {
   modalClose:   () => $('cfg-modal-close'),
   modalCopy:    () => $('cfg-modal-copy'),
   btnSave:      () => $('btn-save'),
-  btnSend:      () => $('btn-send'),
-  missing:      () => $('cfg-missing'),
-  missingList:  () => $('cfg-missing-list')
+  btnSend:      () => $('btn-send')
 };
 
 
 /* ---------------------------------------------------------
-   Плавная смена слоя
+   Проверка существования изображения (с кэшем)
    --------------------------------------------------------- */
-function swapLayer(el, mutate) {
-  if (!el) { mutate && mutate(); return; }
-  el.classList.add('swapping');
+const imageCache = new Map();
+
+function imageExists(path) {
+  if (imageCache.has(path)) return Promise.resolve(imageCache.get(path));
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => { imageCache.set(path, true);  resolve(true); };
+    img.onerror = () => { imageCache.set(path, false); resolve(false); };
+    img.src = path;
+  });
+}
+
+
+/* ---------------------------------------------------------
+   Кандидаты путей от самого полного к базовому
+   --------------------------------------------------------- */
+function candidatePaths(s) {
+  const b = CONFIG.baseImage;
+
+  // Комбинированные варианты (высший приоритет)
+  const full    = `${b}-full-${s.bodyColor}-${s.wheels}-${s.suspension}-${s.bumper}-${s.winch}.png`;
+  const combo1  = `${b}-${s.bodyColor}-${s.wheels}-${s.suspension}-${s.bumper}-${s.winch}.png`;
+  const combo2  = `${b}-${s.bodyColor}-${s.wheels}-${s.suspension}-${s.bumper}.png`;
+  const combo3  = `${b}-${s.bodyColor}-${s.wheels}.png`;
+
+  // По одному признаку
+  const color   = `${b}-color-${s.bodyColor}.png`;
+  const wheels  = `${b}-wheels-${s.wheels}.png`;
+  const susp    = `${b}-susp-${s.suspension}.png`;
+  const bumper  = `${b}-bumper-${s.bumper}.png`;
+  const winch   = s.winch === 'yes' ? `${b}-winch.png` : null;
+
+  // Базовое (всегда существует)
+  const base    = `${b}.png`;
+
+  const list = [full, combo1, combo2, combo3, color, wheels, susp, bumper, winch, base];
+  return [...new Set(list.filter(Boolean))];
+}
+
+
+/* ---------------------------------------------------------
+   Подбор подходящего изображения
+   --------------------------------------------------------- */
+let resolveToken = 0;
+
+async function resolveAndSwapImage() {
+  const img = els.image();
+  if (!img) return;
+
+  const myToken = ++resolveToken;
+  const loader = els.loader();
+  if (loader) loader.classList.add('active');
+
+  const paths = candidatePaths(state);
+  let found = null;
+
+  for (const p of paths) {
+    const ok = await imageExists(p);
+    if (myToken !== resolveToken) return; // устарели
+    if (ok) { found = p; break; }
+  }
+
+  if (!found) found = `${CONFIG.baseImage}.png`;
+
+  if (loader) loader.classList.remove('active');
+
+  // Меняем только если путь реально изменился
+  if (img.dataset.current === found) {
+    updateFallbackUI(found);
+    return;
+  }
+
+  // Плавная смена
+  img.classList.add('swapping');
   setTimeout(() => {
-    mutate && mutate();
-    el.classList.remove('swapping');
-  }, 200);
-}
-
-
-/* ---------------------------------------------------------
-   Применить состояние к DOM
-   --------------------------------------------------------- */
-function render() {
-  /* 1. Цвет кузова */
-  const carEl = els.car();
-  if (carEl) {
-    carEl.style.setProperty('--body-color', CONFIG.bodyColors[state.bodyColor].hex);
-  }
-
-  /* 2. Шины */
-  swapLayer(els.tires(), () => {
-    els.tires().classList.toggle('wheels-35', state.wheels === '35');
-  });
-
-  /* 3. Диски */
-  swapLayer(els.discs(), () => {
-    const discsEl = els.discs();
-    discsEl.classList.remove('discs-silver','discs-bronze','discs-white');
-    if (state.discs !== 'black') {
-      discsEl.classList.add('discs-' + state.discs);
+    if (myToken !== resolveToken) return;
+    img.onload = () => {
+      img.classList.remove('swapping');
+      img.onload = null;
+    };
+    img.onerror = () => {
+      img.onerror = null;
+      // Если вдруг базовое тоже не грузится — оставляем как есть
+      img.classList.remove('swapping');
+    };
+    img.src = found;
+    img.dataset.current = found;
+    if (img.complete && img.naturalWidth) {
+      img.classList.remove('swapping');
     }
-  });
+  }, 180);
 
-  /* 4. Бампер */
-  const bumperStock = els.bumperStock();
-  const bumperArmored = els.bumperArmored();
-  if (bumperStock) bumperStock.classList.toggle('hidden', state.bumper === 'armored');
-  if (bumperArmored) bumperArmored.classList.toggle('show', state.bumper === 'armored');
-
-  /* 5. Лебёдка (только с силовым бампером) */
-  const winchEl = els.winch();
-  const canHaveWinch = state.bumper === 'armored' && state.winch === 'yes';
-  if (winchEl) winchEl.classList.toggle('show', canHaveWinch);
-
-  /* 6. Подвеска */
-  const suspEl = els.suspension();
-  const lift = CONFIG.suspension[state.suspension].liftPx;
-  if (suspEl) {
-    suspEl.classList.toggle('show', lift > 0);
-    suspEl.classList.toggle('long', state.suspension === 'longtravel');
-  }
-  if (carEl) {
-    carEl.style.transform = lift > 0 ? `translateY(-${lift}px)` : '';
-  }
-
-  /* 7. Характеристики */
-  const engine = CONFIG.engines[state.engine];
-  if (els.specEngine())  els.specEngine().textContent  = engine.name;
-  if (els.specPower())   els.specPower().textContent   = engine.power;
-  if (els.specWheels())  els.specWheels().textContent  = CONFIG.wheels[state.wheels].name;
-  if (els.specSusp())    els.specSusp().textContent    = CONFIG.suspension[state.suspension].name;
-
-  /* 8. Сводка */
-  renderSummary();
+  updateFallbackUI(found);
 }
 
 
 /* ---------------------------------------------------------
-   Сводка и сумма
+   Индикация "показано базовое"
    --------------------------------------------------------- */
+function isDefaultState() {
+  return Object.keys(DEFAULT_STATE).every(k => state[k] === DEFAULT_STATE[k]);
+}
+
+function updateFallbackUI(currentPath) {
+  const isBase = currentPath === `${CONFIG.baseImage}.png`;
+  const badge  = els.badge();
+  const note   = els.fallbackNote();
+
+  const show = isBase && !isDefaultState();
+
+  if (badge) badge.hidden = !show;
+  if (note)  note.hidden  = !show;
+}
+
+
+/* ---------------------------------------------------------
+   Рендер характеристик и сводки
+   --------------------------------------------------------- */
+function renderSpecs() {
+  const engine = CONFIG.engines[state.engine];
+
+  const set = (el, text) => { if (el) el.textContent = text; };
+
+  set(els.specEngine(),   engine.name);
+  set(els.specPower(),    engine.power);
+  set(els.specWheels(),   CONFIG.wheels[state.wheels].name);
+  set(els.specSusp(),     CONFIG.suspension[state.suspension].name);
+  set(els.specBumper(),   CONFIG.bumpers[state.bumper].name);
+  set(els.specWinch(),    state.winch === 'yes' && state.bumper === 'armored'
+    ? CONFIG.winch.yes.name
+    : CONFIG.winch.no.name);
+}
+
 function renderSummary() {
-  const rowsEl = els.summaryRows();
+  const rowsEl  = els.summaryRows();
   const totalEl = els.total();
   if (!rowsEl || !totalEl) return;
 
@@ -242,7 +256,9 @@ function renderSummary() {
 
   const add = (label, price) => {
     if (price > 0) {
-      rows.push(`<div class="cfg-summary-row"><span>${label}</span><span>+${price.toLocaleString('ru-RU')} ₽</span></div>`);
+      rows.push(
+        `<div class="cfg-summary-row"><span>${label}</span><span>+${price.toLocaleString('ru-RU')} ₽</span></div>`
+      );
       total += price;
     }
   };
@@ -250,11 +266,9 @@ function renderSummary() {
   add(CONFIG.engines[state.engine].name, CONFIG.engines[state.engine].price);
   add('Кузов: ' + CONFIG.bodyColors[state.bodyColor].name, CONFIG.bodyColors[state.bodyColor].price);
   add('Колёса ' + CONFIG.wheels[state.wheels].name, CONFIG.wheels[state.wheels].price);
-  add('Диски: ' + CONFIG.discs[state.discs].name, CONFIG.discs[state.discs].price);
   add(CONFIG.suspension[state.suspension].name, CONFIG.suspension[state.suspension].price);
   add('Бампер: ' + CONFIG.bumpers[state.bumper].name, CONFIG.bumpers[state.bumper].price);
 
-  // Лебёдка считается только если выбран силовой бампер
   if (state.winch === 'yes' && state.bumper === 'armored') {
     add(CONFIG.winch.yes.name, CONFIG.winch.yes.price);
   }
@@ -268,42 +282,45 @@ function renderSummary() {
 
 
 /* ---------------------------------------------------------
-   Обработчики выбора
+   Главный рендер
+   --------------------------------------------------------- */
+function render() {
+  renderSpecs();
+  renderSummary();
+  resolveAndSwapImage();
+}
+
+
+/* ---------------------------------------------------------
+   Привязка кнопок опций
    --------------------------------------------------------- */
 function bindOptions() {
-  // Обычные группы
   document.querySelectorAll('.cfg-options').forEach(group => {
     const key = group.dataset.group;
     group.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         const value = btn.dataset.value;
 
+        // Лебёдка — только с силовым бампером
         if (key === 'winch' && value === 'yes' && state.bumper !== 'armored') {
           showToast('⚠ Лебёдка устанавливается только с силовым бампером');
           return;
         }
+
+        // Если вернули штатный бампер — лебёдка выключается
         if (key === 'bumper' && value === 'stock' && state.winch === 'yes') {
-          // При возврате к штатному бамперу — выключаем лебёдку
           state.winch = 'no';
-          const wg = document.querySelector('.cfg-options[data-group="winch"]');
-          if (wg) {
-            wg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-            const noBtn = wg.querySelector('button[data-value="no"]');
-            if (noBtn) noBtn.classList.add('active');
-          }
+          syncButtons('winch', 'no');
         }
 
         state[key] = value;
-
-        group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
+        syncButtons(key, value);
         render();
       });
     });
   });
 
-  // Цвета кузова
+  // Цвета
   const colorGroup = document.querySelector('.cfg-colors[data-group="bodyColor"]');
   if (colorGroup) {
     colorGroup.querySelectorAll('button').forEach(btn => {
@@ -315,6 +332,14 @@ function bindOptions() {
       });
     });
   }
+}
+
+function syncButtons(groupKey, value) {
+  const group = document.querySelector(`[data-group="${groupKey}"]`);
+  if (!group) return;
+  group.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset.value === value);
+  });
 }
 
 
@@ -330,14 +355,13 @@ function buildConfigText() {
              ' (' + CONFIG.engines[state.engine].volume + ', ' + CONFIG.engines[state.engine].power + ')');
   lines.push('Цвет кузова: ' + CONFIG.bodyColors[state.bodyColor].name);
   lines.push('Колёса: ' + CONFIG.wheels[state.wheels].name);
-  lines.push('Диски: ' + CONFIG.discs[state.discs].name);
   lines.push('Подвеска: ' + CONFIG.suspension[state.suspension].name);
   lines.push('Передний бампер: ' + CONFIG.bumpers[state.bumper].name);
   lines.push('Лебёдка: ' + (state.winch === 'yes' && state.bumper === 'armored'
     ? CONFIG.winch.yes.name
     : CONFIG.winch.no.name));
   lines.push('');
-  lines.push('Итог (доплата за опции): ' + (els.total() ? els.total().textContent : '0 ₽'));
+  lines.push('Доплата за опции: ' + (els.total() ? els.total().textContent : '0 ₽'));
   lines.push('');
   lines.push('Сайт: https://popricoly.github.io/patriot-swap/');
   return lines.join('\n');
@@ -359,10 +383,9 @@ function showToast(text) {
 
 
 /* ---------------------------------------------------------
-   Сохранить / отправить
+   Кнопки "Сохранить" и "Отправить заявку"
    --------------------------------------------------------- */
 function bindActions() {
-  /* --- Сохранить --- */
   const btnSave = els.btnSave();
   if (btnSave) {
     btnSave.addEventListener('click', () => {
@@ -390,7 +413,6 @@ function bindActions() {
     });
   }
 
-  /* --- Отправить заявку --- */
   const btnSend = els.btnSend();
   if (btnSend) {
     btnSend.addEventListener('click', () => {
@@ -409,11 +431,12 @@ function bindActions() {
     });
   }
 
-  /* --- Закрыть модалку --- */
+  // Закрытие модалки
   const modalClose = els.modalClose();
   if (modalClose) {
     modalClose.addEventListener('click', () => {
-      els.modal().hidden = true;
+      const m = els.modal();
+      if (m) m.hidden = true;
     });
   }
 
@@ -427,7 +450,7 @@ function bindActions() {
     });
   }
 
-  /* --- Копировать --- */
+  // Копировать
   const modalCopy = els.modalCopy();
   if (modalCopy) {
     modalCopy.addEventListener('click', async () => {
@@ -436,7 +459,6 @@ function bindActions() {
         await navigator.clipboard.writeText(text);
         showToast('📋 Текст скопирован в буфер обмена');
       } catch (e) {
-        // Fallback для старых браузеров
         const ta = document.createElement('textarea');
         ta.value = text;
         document.body.appendChild(ta);
@@ -451,41 +473,6 @@ function bindActions() {
 
 
 /* ---------------------------------------------------------
-   Проверка наличия всех PNG-слоёв
-   --------------------------------------------------------- */
-function checkMissingLayers() {
-  const missing = [];
-  let checked = 0;
-
-  REQUIRED_LAYERS.forEach(src => {
-    const img = new Image();
-    img.onload = () => {
-      checked++;
-      if (checked === REQUIRED_LAYERS.length) finalize();
-    };
-    img.onerror = () => {
-      missing.push(src);
-      checked++;
-      if (checked === REQUIRED_LAYERS.length) finalize();
-    };
-    img.src = src;
-  });
-
-  function finalize() {
-    const box = els.missing();
-    const list = els.missingList();
-    if (!box || !list) return;
-    if (missing.length > 0) {
-      box.hidden = false;
-      list.innerHTML = missing.map(m => `<li>${m}</li>`).join('');
-    } else {
-      box.hidden = true;
-    }
-  }
-}
-
-
-/* ---------------------------------------------------------
    Восстановление из localStorage
    --------------------------------------------------------- */
 function restoreState() {
@@ -494,21 +481,25 @@ function restoreState() {
     if (!raw) return;
     const saved = JSON.parse(raw);
 
-    if (saved.engine && CONFIG.engines[saved.engine]) state.engine = saved.engine;
-    if (saved.bodyColor && CONFIG.bodyColors[saved.bodyColor]) state.bodyColor = saved.bodyColor;
-    if (saved.wheels && CONFIG.wheels[saved.wheels]) state.wheels = saved.wheels;
-    if (saved.discs && CONFIG.discs[saved.discs]) state.discs = saved.discs;
-    if (saved.suspension && CONFIG.suspension[saved.suspension]) state.suspension = saved.suspension;
-    if (saved.bumper && CONFIG.bumpers[saved.bumper]) state.bumper = saved.bumper;
-    if (saved.winch && CONFIG.winch[saved.winch]) state.winch = saved.winch;
+    if (saved.engine     && CONFIG.engines[saved.engine])         state.engine = saved.engine;
+    if (saved.bodyColor  && CONFIG.bodyColors[saved.bodyColor])   state.bodyColor = saved.bodyColor;
+    if (saved.wheels     && CONFIG.wheels[saved.wheels])          state.wheels = saved.wheels;
+    if (saved.suspension && CONFIG.suspension[saved.suspension])  state.suspension = saved.suspension;
+    if (saved.bumper     && CONFIG.bumpers[saved.bumper])         state.bumper = saved.bumper;
+    if (saved.winch      && CONFIG.winch[saved.winch])            state.winch = saved.winch;
 
-    // Синхронизируем активные кнопки
-    Object.entries(state).forEach(([key, value]) => {
-      const group = document.querySelector(`[data-group="${key}"]`);
-      if (!group) return;
-      group.querySelectorAll('button').forEach(b => {
-        b.classList.toggle('active', b.dataset.value === value);
-      });
+    // Синхронизация кнопок
+    Object.entries(state).forEach(([k, v]) => {
+      if (k === 'bodyColor') {
+        const cg = document.querySelector('.cfg-colors[data-group="bodyColor"]');
+        if (cg) {
+          cg.querySelectorAll('button').forEach(b => {
+            b.classList.toggle('active', b.dataset.value === v);
+          });
+        }
+      } else {
+        syncButtons(k, v);
+      }
     });
   } catch (e) { /* ignore */ }
 }
@@ -522,5 +513,4 @@ document.addEventListener('DOMContentLoaded', () => {
   bindOptions();
   bindActions();
   render();
-  checkMissingLayers();
 });
