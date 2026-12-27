@@ -34,7 +34,7 @@ window.APP_DATA = {
       donor: 'Toyota 1UZ-FE 4.0 V8',
       shortDesc: 'Экспедиционная подготовка: лифт, лебёдка, портальные мосты.',
       priceFrom: 'от 2 200 000 ₽',
-      image: img/uaz-pickup-v6.jpg
+      image:img/patriot-white.png
     }
   ]
 };
