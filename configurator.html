@@ -33,47 +33,98 @@
     <div class="container">
       <span class="eyebrow reveal">Конструктор</span>
       <h2 class="headline-metal reveal mb-8">Соберите свой Patriot</h2>
+
       <div class="config-grid">
         <div>
+
+          <!-- ВЫБОР МОДИФИКАЦИИ (пресеты) -->
+          <div class="config-group reveal">
+            <h3>Модификация</h3>
+            <div class="config-options" data-group="preset">
+              <div class="config-option active" data-value="standard" data-base="1500000">Стандарт</div>
+              <div class="config-option" data-value="pickup" data-base="1650000">Пикап</div>
+              <div class="config-option" data-value="expedition" data-base="2100000">Экспедиция</div>
+              <div class="config-option" data-value="extreme" data-base="2400000">Экстремал</div>
+            </div>
+            <p class="muted" id="preset-desc" style="font-size:13px;margin-top:12px">
+              Базовая сборка: 5VZ-FE V6, внедорожник, колёса 33″, штатные мосты.
+            </p>
+          </div>
+
+          <!-- ДВИГАТЕЛЬ -->
           <div class="config-group reveal">
             <h3>Двигатель</h3>
-            <div class="config-options">
-              <div class="config-option active" data-price="0">5VZ-FE V6</div>
-              <div class="config-option" data-price="200000">1UZ-FE V8</div>
+            <div class="config-options" data-group="engine">
+              <div class="config-option active" data-value="v6" data-price="0">5VZ-FE V6</div>
+              <div class="config-option" data-value="v8" data-price="200000">1UZ-FE V8</div>
             </div>
           </div>
+
+          <!-- КУЗОВ -->
           <div class="config-group reveal">
             <h3>Кузов</h3>
-            <div class="config-options">
-              <div class="config-option active" data-price="0">Внедорожник</div>
-              <div class="config-option" data-price="150000">Пикап</div>
+            <div class="config-options" data-group="body">
+              <div class="config-option active" data-value="suv" data-price="0">Внедорожник</div>
+              <div class="config-option" data-value="pickup" data-price="150000">Пикап</div>
             </div>
           </div>
+
+          <!-- КОЛЁСА -->
           <div class="config-group reveal">
             <h3>Колёса</h3>
-            <div class="config-options">
-              <div class="config-option active" data-price="0">33″</div>
-              <div class="config-option" data-price="80000">35″</div>
+            <div class="config-options" data-group="wheels">
+              <div class="config-option active" data-value="33" data-price="0">33″</div>
+              <div class="config-option" data-value="35" data-price="80000">35″</div>
             </div>
           </div>
+
+          <!-- МОСТЫ -->
           <div class="config-group reveal">
             <h3>Мосты</h3>
-            <div class="config-options">
-              <div class="config-option active" data-price="0">Штатные</div>
-              <div class="config-option" data-price="350000">Портальные</div>
+            <div class="config-options" data-group="axles">
+              <div class="config-option active" data-value="stock" data-price="0">Штатные</div>
+              <div class="config-option" data-value="portal" data-price="350000">Портальные</div>
+            </div>
+            <p class="muted" id="axles-desc" style="font-size:13px;margin-top:12px">
+              Штатные мосты УАЗ — без изменений.
+            </p>
+          </div>
+
+          <!-- ПОДВЕСКА -->
+          <div class="config-group reveal">
+            <h3>Подвеска</h3>
+            <div class="config-options" data-group="suspension">
+              <div class="config-option active" data-value="standard" data-price="0">Стандарт</div>
+              <div class="config-option" data-value="coilover" data-price="120000">Coilover</div>
+              <div class="config-option" data-value="longtravel" data-price="280000">Long Travel</div>
             </div>
           </div>
+
+          <!-- ПОКРЫТИЕ -->
           <div class="config-group reveal">
             <h3>Покрытие</h3>
-            <div class="config-options">
-              <div class="config-option active" data-price="0">Без покрытия</div>
-              <div class="config-option" data-price="120000">Raptor</div>
+            <div class="config-options" data-group="paint">
+              <div class="config-option active" data-value="none" data-price="0">Без покрытия</div>
+              <div class="config-option" data-value="raptor" data-price="120000">Raptor</div>
             </div>
           </div>
+
+          <!-- ЛЕБЁДКА -->
+          <div class="config-group reveal">
+            <h3>Лебёдка</h3>
+            <div class="config-options" data-group="winch">
+              <div class="config-option active" data-value="no" data-price="0">Без лебёдки</div>
+              <div class="config-option" data-value="yes" data-price="80000">Установлена</div>
+            </div>
+          </div>
+
         </div>
+
+        <!-- СВОДКА -->
         <aside class="config-summary reveal">
           <span class="eyebrow">Предварительный расчёт</span>
           <div class="total" id="config-total">1 500 000 ₽</div>
+          <div id="config-breakdown" class="muted" style="font-size:13px;line-height:1.7;margin-bottom:20px"></div>
           <p class="muted" style="font-size:13px">Итоговая стоимость зависит от состояния донора и дополнительных работ.</p>
           <a href="contacts.html" class="btn btn-primary" style="width:100%;margin-top:20px">Оставить заявку</a>
         </aside>
