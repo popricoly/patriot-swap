@@ -78,42 +78,71 @@ document.addEventListener('DOMContentLoaded', () => {
   const breakdownEl = document.getElementById('config-breakdown');
 
   if (configGroups.length && totalEl) {
-    // Пресеты модификаций: базовая цена + предустановленные опции
+
+    // Пресеты модификаций
     const PRESETS = {
       standard: {
         base: 1500000,
         desc: 'Базовая сборка: 5VZ-FE V6, внедорожник, колёса 33″, штатные мосты.',
-        opts: { engine: 'v6', body: 'suv', wheels: '33', axles: 'stock', suspension: 'standard', paint: 'none', winch: 'no' }
+        opts: {
+          engine: 'v6', body: 'suv', wheels: '33', axles: 'stock',
+          suspension: 'standard', paint: 'none', winch: 'no',
+          lockers: 'none', snorkel: 'no', bumpers: 'stock', sliders: 'no',
+          lights: 'stock', roofrack: 'no', skidplate: 'no', seats: 'stock'
+        }
       },
       pickup: {
         base: 1650000,
         desc: 'Пикап: 5VZ-FE V6, грузовая платформа, колёса 33″, штатные мосты.',
-        opts: { engine: 'v6', body: 'pickup', wheels: '33', axles: 'stock', suspension: 'standard', paint: 'none', winch: 'no' }
+        opts: {
+          engine: 'v6', body: 'pickup', wheels: '33', axles: 'stock',
+          suspension: 'standard', paint: 'none', winch: 'no',
+          lockers: 'none', snorkel: 'no', bumpers: 'stock', sliders: 'no',
+          lights: 'stock', roofrack: 'no', skidplate: 'no', seats: 'stock'
+        }
       },
       expedition: {
         base: 2100000,
-        desc: 'Экспедиция: 1UZ-FE V8, внедорожник, колёса 35″, портальные мосты, Raptor, лебёдка.',
-        opts: { engine: 'v8', body: 'suv', wheels: '35', axles: 'portal', suspension: 'coilover', paint: 'raptor', winch: 'yes' }
+        desc: 'Экспедиция: 1UZ-FE V8, внедорожник, 35″, портальные мосты, Coilover, Raptor, лебёдка, блокировка задняя, шноркель, силовой передний бампер, LED-балка, багажник, защита днища.',
+        opts: {
+          engine: 'v8', body: 'suv', wheels: '35', axles: 'portal',
+          suspension: 'coilover', paint: 'raptor', winch: 'yes',
+          lockers: 'rear', snorkel: 'yes', bumpers: 'front', sliders: 'no',
+          lights: 'ledbar', roofrack: 'yes', skidplate: 'yes', seats: 'stock'
+        }
       },
       extreme: {
         base: 2400000,
-        desc: 'Экстремал: 1UZ-FE V8, пикап, колёса 35″, портальные мосты, Long Travel, Raptor, лебёдка.',
-        opts: { engine: 'v8', body: 'pickup', wheels: '35', axles: 'portal', suspension: 'longtravel', paint: 'raptor', winch: 'yes' }
+        desc: 'Экстремал: 1UZ-FE V8, пикап, 35″, портальные мосты, Long Travel, Raptor, лебёдка, блокировки передняя + задняя, шноркель, силовые бамперы, пороги, полный свет, багажник, защита, сиденья Recaro.',
+        opts: {
+          engine: 'v8', body: 'pickup', wheels: '35', axles: 'portal',
+          suspension: 'longtravel', paint: 'raptor', winch: 'yes',
+          lockers: 'front-rear', snorkel: 'yes', bumpers: 'front-rear', sliders: 'yes',
+          lights: 'full', roofrack: 'yes', skidplate: 'yes', seats: 'recaro'
+        }
       }
     };
 
     // Подписи для breakdown
     const LABELS = {
-      engine: { v6: '5VZ-FE V6', v8: '1UZ-FE V8' },
-      body: { suv: 'Внедорожник', pickup: 'Пикап' },
-      wheels: { '33': 'Колёса 33″', '35': 'Колёса 35″' },
-      axles: { stock: 'Штатные мосты', portal: 'Портальные мосты' },
+      engine:     { v6: '5VZ-FE V6', v8: '1UZ-FE V8' },
+      body:       { suv: 'Внедорожник', pickup: 'Пикап' },
+      wheels:     { '33': 'Колёса 33″', '35': 'Колёса 35″' },
+      axles:      { stock: 'Штатные мосты', portal: 'Портальные мосты' },
       suspension: { standard: 'Подвеска стандарт', coilover: 'Coilover', longtravel: 'Long Travel' },
-      paint: { none: 'Без покрытия', raptor: 'Покрытие Raptor' },
-      winch: { no: 'Без лебёдки', yes: 'Лебёдка' }
+      paint:      { none: 'Без покрытия', raptor: 'Покрытие Raptor' },
+      winch:      { no: 'Без лебёдки', yes: 'Лебёдка' },
+      lockers:    { none: 'Без блокировок', rear: 'Блокировка задняя', 'front-rear': 'Блокировки передняя + задняя' },
+      snorkel:    { no: 'Без шноркеля', yes: 'Шноркель' },
+      bumpers:    { stock: 'Штатные бамперы', front: 'Передний силовой бампер', 'front-rear': 'Передний + задний силовые бамперы' },
+      sliders:    { no: 'Без порогов', yes: 'Силовые пороги' },
+      lights:     { stock: 'Штатный свет', ledbar: 'LED-балка', full: 'Балка + туманки + рабочий свет' },
+      roofrack:   { no: 'Без багажника', yes: 'Экспедиционный багажник' },
+      skidplate:  { no: 'Без защиты днища', yes: 'Стальная защита днища' },
+      seats:      { stock: 'Штатные сиденья', comfort: 'Сиденья комфорт (кожа, подогрев)', recaro: 'Сиденья Recaro' }
     };
 
-    // Описание мостов
+    // Описания мостов
     const AXLES_DESC = {
       stock: 'Штатные мосты УАЗ — без изменений.',
       portal: 'Портальные мосты: увеличенный клиренс, понижающие редукторы в ступицах, ресурс и проходимость.'
@@ -121,7 +150,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentBase = PRESETS.standard.base;
 
-    // Установить активную опцию в группе
     const setActive = (group, value) => {
       const container = document.querySelector(`.config-options[data-group="${group}"]`);
       if (!container) return;
@@ -130,7 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
-    // Применить пресет
     const applyPreset = (presetKey) => {
       const preset = PRESETS[presetKey];
       if (!preset) return;
@@ -141,7 +168,6 @@ document.addEventListener('DOMContentLoaded', () => {
       updateTotal();
     };
 
-    // Пересчёт
     const updateTotal = () => {
       let sum = currentBase;
       const lines = [];
@@ -163,7 +189,6 @@ document.addEventListener('DOMContentLoaded', () => {
         breakdownEl.innerHTML = lines.map(l => `<div>• ${l}</div>`).join('');
       }
 
-      // Описание мостов
       const axlesActive = document.querySelector('.config-options[data-group="axles"] .config-option.active');
       const axlesDesc = document.getElementById('axles-desc');
       if (axlesActive && axlesDesc) {
@@ -171,7 +196,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    // Обработчик клика
     configGroups.forEach(group => {
       group.querySelectorAll('.config-option').forEach(opt => {
         opt.addEventListener('click', () => {
@@ -191,7 +215,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Инициализация
     applyPreset('standard');
   }
 });
