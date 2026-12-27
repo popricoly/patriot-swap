@@ -7,7 +7,7 @@ window.APP_DATA = {
       donor: 'Toyota 1UZ-FE 4.0 V8',
       shortDesc: 'Рама, полный привод, кузов пикап. АКПП A340E, покрытие Raptor.',
       priceFrom: 'от 1 850 000 ₽',
-      image:
+      image:img/uaz-pickupv8.jpg
     },
     {
       id: 'suv-v6',
