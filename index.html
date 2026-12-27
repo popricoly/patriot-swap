@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Базовые стили всего сайта (не менять) -->
+  <!-- Базовые стили всего сайта -->
   <link rel="stylesheet" href="css/main.css">
   <!-- Стили новой главной страницы -->
   <link rel="stylesheet" href="css/landing.css">
@@ -157,18 +157,14 @@
         <div class="pat-hero-visual reveal reveal-delay-1" aria-hidden="true">
           <div class="pat-hero-glow"></div>
 
-          <!--
-            Используем загруженный референс img/IMG_4862.jpeg (или IMG_4861.png) как источник
-            вырезанного по маске пикапа справа. При отсутствии — резервное фото пикапа.
-          -->
           <div class="pat-truck-stage">
             <img
               class="pat-truck-img"
-              src=img/new_hero.jpeg
+              src="img/IMG_4862.jpeg"
               alt="Внедорожный пикап УАЗ Патриот PATRIOT SWAP"
               loading="eager"
               fetchpriority="high"
-              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=img/new_hero.jpeg';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1600&q=85';}"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='img/IMG_4861.png';}else if(this.dataset.fb==1){this.dataset.fb=2;this.src='https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=1600&q=85';}"
             >
           </div>
 
@@ -260,15 +256,17 @@
     <span class="pat-strip-corner right" aria-hidden="true"></span>
   </section>
 
-  <!-- ================= СОХРАНЁННЫЙ БЛОК МОДЕЛЕЙ (js/data.js) ================= -->
+  <!-- ================= МОДЕЛЬНЫЙ РЯД (js/data.js) ================= -->
   <section class="section pat-models-section">
     <div class="container">
       <div class="text-center mb-8">
         <span class="eyebrow reveal">Модельный ряд</span>
         <h2 class="headline-metal reveal">Наши пикапы и джипы</h2>
       </div>
+
+      <!-- Сюда js/main.js рендерит карточки моделей из js/data.js -->
       <div class="grid grid-2" id="featured-models"></div>
-      <div class="grid grid-2" id="featured-models"></div>
+
       <div class="text-center mt-8">
         <a href="catalog.html" class="pat-btn pat-btn-outline">Весь каталог</a>
       </div>
@@ -299,13 +297,15 @@
       </div>
       <div><h4>Продукты</h4><ul><li><a href="catalog.html">Каталог</a></li><li><a href="configurator.html">Конструктор</a></li><li><a href="gallery.html">Галерея</a></li></ul></div>
       <div><h4>Компания</h4><ul><li><a href="about.html">О нас</a></li><li><a href="production.html">Производство</a></li><li><a href="contacts.html">Контакты</a></li></ul></div>
-      <div><h4>Связь</h4><ul><li><a href="tel:">TBD — телефон</a></li><li><a href="mailto:">TBD — email</a></li><li class="muted">TBD — адрес</li></ul></div>
+      <div><h4>Связь</h4><ul><li><a href="tel:">TBD — телефон</a></li><li><a href="mailto:popricoly2@gmail.com">popricoly2@gmail.com</a></li><li class="muted">TBD — адрес</li></ul></div>
     </div>
     <div class="footer-bottom"><span>© <span data-year=""></span> PATRIOT SWAP. Все права защищены.</span><span class="muted">Дизайн и разработка — студийный проект</span></div>
   </div>
 </footer>
 
+<!-- ================= СКРИПТЫ ================= -->
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+
 </body>
 </html>
