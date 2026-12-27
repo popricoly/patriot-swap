@@ -185,96 +185,35 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
-       // ---- Плавающий просмотр ----
+    // ---- Плавающий просмотр ----
     const viewer = document.getElementById('model-viewer');
-    const viewerImgWrap = document.getElementById('model-viewer-img-wrap');
     const viewerImg = document.getElementById('model-viewer-image');
     const viewerTitle = document.getElementById('model-viewer-title');
     const viewerSpecs = document.getElementById('model-viewer-specs');
     const viewerClose = document.getElementById('model-viewer-close');
-    const viewerReopen = document.getElementById('model-viewer-reopen');
 
-    // Запуск стартовой анимации появления
-    setTimeout(() => {
-      if (viewer) viewer.classList.add('enter');
-    }, 600);
-
-    // Смена изображения с эффектом «перелистывания» + вспышкой
-    const swapViewerImage = (src, isPresetChange = false) => {
+    const swapViewerImage = (src) => {
       if (!viewerImg || viewerImg.dataset.current === src) return;
-
-      // Вспышка по контейнеру при смене пресета
-      if (isPresetChange && viewerImgWrap) {
-        viewerImgWrap.classList.remove('flash');
-        void viewerImgWrap.offsetWidth; // форсируем reflow
-        viewerImgWrap.classList.add('flash');
-      }
-
-      // Уводим старое изображение влево с блюром
-      viewerImg.classList.add('switching-out');
-
+      viewerImg.classList.add('switching');
       setTimeout(() => {
-        viewerImg.onerror = () => {
-          viewerImg.onerror = null;
-          viewerImg.src = FALLBACK_IMAGES[currentPreset] || '';
-          viewerImg.dataset.current = viewerImg.src;
-          viewerImg.classList.remove('switching-out');
-          viewerImg.classList.add('switching');
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => viewerImg.classList.remove('switching'));
-          });
-        };
         viewerImg.src = src;
         viewerImg.dataset.current = src;
-
-        // Когда новое загрузилось — вводим справа с блюром, потом проявляем
-        const revealNew = () => {
-          viewerImg.classList.remove('switching-out');
-          viewerImg.classList.add('switching');
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => viewerImg.classList.remove('switching'));
-          });
-        };
-
-        if (viewerImg.complete && viewerImg.naturalWidth) {
-          revealNew();
-        } else {
-          viewerImg.onload = () => {
-            viewerImg.onload = null;
-            revealNew();
-          };
-        }
-      }, 180);
+        viewerImg.onload = () => viewerImg.classList.remove('switching');
+        if (viewerImg.complete) viewerImg.classList.remove('switching');
+      }, 200);
     };
 
     const resolveImage = (presetKey) => {
+      // Пробуем локальный файл, при ошибке — fallback
       const local = PRESET_IMAGES[presetKey];
       const fallback = FALLBACK_IMAGES[presetKey];
       return { local, fallback };
     };
 
-    // Пульсация списка характеристик
-    const pulseSpecs = () => {
-      if (!viewerSpecs) return;
-      viewerSpecs.classList.remove('pulse');
-      void viewerSpecs.offsetWidth;
-      viewerSpecs.classList.add('pulse');
-    };
-
-    // Подсветка изменённой строки
-    const highlightRow = (key) => {
-      if (!viewerSpecs) return;
-      const row = viewerSpecs.querySelector(`li[data-key="${key}"]`);
-      if (!row) return;
-      row.classList.remove('just-changed');
-      void row.offsetWidth;
-      row.classList.add('just-changed');
-    };
-
-    const renderViewer = (isPresetChange = false, changedKey = null) => {
+    const renderViewer = () => {
       if (!viewer || !viewerSpecs) return;
 
-      // Собираем конфиг
+      // Собираем текущий конфиг
       const cfg = {};
       document.querySelectorAll('.config-options').forEach(g => {
         const a = g.querySelector('.config-option.active');
@@ -290,72 +229,135 @@ document.addEventListener('DOMContentLoaded', () => {
       if (viewerImg) {
         const { local, fallback } = resolveImage(currentPreset);
         const targetSrc = local || fallback;
-        swapViewerImage(targetSrc, isPresetChange);
+        if (viewerImg.dataset.current !== targetSrc) {
+          // Пробуем локальный — если упадёт, подставим fallback
+          viewerImg.classList.add('switching');
+          setTimeout(() => {
+            viewerImg.onerror = () => {
+              viewerImg.onerror = null;
+              viewerImg.src = fallback;
+              viewerImg.dataset.current = fallback;
+              viewerImg.classList.remove('switching');
+            };
+            viewerImg.src = targetSrc;
+            viewerImg.dataset.current = targetSrc;
+            viewerImg.onload = () => viewerImg.classList.remove('switching');
+            if (viewerImg.complete && viewerImg.naturalWidth) viewerImg.classList.remove('switching');
+          }, 200);
+        }
       }
 
       // Характеристики
       const rows = [];
-      if (cfg.engine)       rows.push(['engine',       'Двигатель',   LABELS.engine[cfg.engine]]);
-      if (cfg.transmission) rows.push(['transmission', 'Трансмиссия', LABELS.transmission[cfg.transmission]]);
-      if (cfg.body)         rows.push(['body',         'Кузов',       LABELS.body[cfg.body]]);
-      if (cfg.wheels)       rows.push(['wheels',       'Колёса',      LABELS.wheels[cfg.wheels]]);
-      if (cfg.axles)        rows.push(['axles',        'Мосты',       LABELS.axles[cfg.axles]]);
-      if (cfg.suspension)   rows.push(['suspension',   'Подвеска',    LABELS.suspension[cfg.suspension]]);
-
+      if (cfg.engine)       rows.push(['Двигатель', LABELS.engine[cfg.engine]]);
+      if (cfg.transmission) rows.push(['Трансмиссия', LABELS.transmission[cfg.transmission]]);
+      if (cfg.body)         rows.push(['Кузов', LABELS.body[cfg.body]]);
+      if (cfg.wheels)       rows.push(['Колёса', LABELS.wheels[cfg.wheels]]);
+      if (cfg.axles)        rows.push(['Мосты', LABELS.axles[cfg.axles]]);
+      if (cfg.suspension)   rows.push(['Подвеска', LABELS.suspension[cfg.suspension]]);
       if (cfg.paint === 'raptor' && cfg.raptorColor) {
         rows.push({
-          key: 'raptorColor',
           type: 'color',
           label: 'Покрытие',
           value: 'Raptor — ' + LABELS.raptorColor[cfg.raptorColor],
           hex: RAPTOR_HEX[cfg.raptorColor] || '#000'
         });
       } else if (cfg.paint) {
-        rows.push(['paint', 'Покрытие', LABELS.paint[cfg.paint]]);
+        rows.push(['Покрытие', LABELS.paint[cfg.paint]]);
       }
-
-      if (cfg.lockers && cfg.lockers !== 'none') rows.push(['lockers',   'Блокировки',   LABELS.lockers[cfg.lockers]]);
-      if (cfg.snorkel === 'yes')                  rows.push(['snorkel',   'Шноркель',     'Установлен']);
-      if (cfg.bumpers && cfg.bumpers !== 'stock') rows.push(['bumpers',   'Бамперы',      LABELS.bumpers[cfg.bumpers]]);
-      if (cfg.sliders === 'yes')                  rows.push(['sliders',   'Пороги',       'Силовые']);
-      if (cfg.lights && cfg.lights !== 'stock')   rows.push(['lights',    'Свет',         LABELS.lights[cfg.lights]]);
-      if (cfg.roofrack === 'yes')                 rows.push(['roofrack',  'Багажник',     'Экспедиционный']);
-      if (cfg.skidplate === 'yes')                rows.push(['skidplate', 'Защита днища', 'Стальная']);
-      if (cfg.seats && cfg.seats !== 'stock')     rows.push(['seats',     'Сиденья',      LABELS.seats[cfg.seats]]);
-      if (cfg.winch === 'yes')                    rows.push(['winch',     'Лебёдка',      'Установлена']);
+      if (cfg.lockers && cfg.lockers !== 'none') rows.push(['Блокировки', LABELS.lockers[cfg.lockers]]);
+      if (cfg.snorkel === 'yes') rows.push(['Шноркель', 'Установлен']);
+      if (cfg.bumpers && cfg.bumpers !== 'stock') rows.push(['Бамперы', LABELS.bumpers[cfg.bumpers]]);
+      if (cfg.sliders === 'yes') rows.push(['Пороги', 'Силовые']);
+      if (cfg.lights && cfg.lights !== 'stock') rows.push(['Свет', LABELS.lights[cfg.lights]]);
+      if (cfg.roofrack === 'yes') rows.push(['Багажник', 'Экспедиционный']);
+      if (cfg.skidplate === 'yes') rows.push(['Защита днища', 'Стальная']);
+      if (cfg.seats && cfg.seats !== 'stock') rows.push(['Сиденья', LABELS.seats[cfg.seats]]);
+      if (cfg.winch === 'yes') rows.push(['Лебёдка', 'Установлена']);
 
       viewerSpecs.innerHTML = rows.map(r => {
         if (r.type === 'color') {
-          return `<li data-key="${r.key}" class="color-swatch"><span>${r.label}</span><span><i style="background:${r.hex}"></i>${r.value}</span></li>`;
+          return `<li class="color-swatch"><span>${r.label}</span><span><i style="background:${r.hex}"></i>${r.value}</span></li>`;
         }
-        const [key, label, value] = Array.isArray(r) ? r : [r.key, r.label, r.value];
-        return `<li data-key="${key}"><span>${label}</span><span>${value}</span></li>`;
+        return `<li><span>${r[0]}</span><span>${r[1]}</span></li>`;
       }).join('');
-
-      // Пульсация и подсветка изменённой строки
-      if (isPresetChange) {
-        pulseSpecs();
-      } else if (changedKey) {
-        highlightRow(changedKey);
-      }
     };
 
-    // ---- Кнопка закрытия ----
+    // Закрыть просмотр
     if (viewerClose && viewer) {
-      viewerClose.addEventListener('click', () => {
-        viewer.classList.add('hidden');
-        viewer.classList.remove('enter');
-        setTimeout(() => {
-          if (viewerReopen) viewerReopen.classList.add('show');
-        }, 350);
-      });
+      viewerClose.addEventListener('click', () => viewer.classList.add('hidden'));
     }
 
-    // ---- Кнопка возврата ----
-    if (viewerReopen && viewer) {
-      viewerReopen.addEventListener('click', () => {
-        viewer.classList.remove('hidden');
-        viewer.classList.add('enter');
-        viewerReopen.classList.remove('show');
+    // ---- Обновление суммы ----
+    const updateTotal = () => {
+      let sum = currentBase;
+      const lines = [];
+
+      const paintGroupEl = document.querySelector('.config-options[data-group="paint"]');
+      const paintActive = paintGroupEl ? paintGroupEl.querySelector('.config-option.active') : null;
+      const isRaptor = paintActive && paintActive.dataset.value === 'raptor';
+
+      const raptorColorGroup = document.getElementById('raptor-color-group');
+      if (raptorColorGroup) raptorColorGroup.style.display = isRaptor ? '' : 'none';
+
+      document.querySelectorAll('.config-options').forEach(group => {
+        const groupKey = group.dataset.group;
+        if (groupKey === 'preset') return;
+        if (groupKey === 'raptorColor' && !isRaptor) return;
+
+        const active = group.querySelector('.config-option.active');
+        if (!active) return;
+        const price = Number(active.dataset.price || 0);
+        sum += price;
+        const label = (LABELS[groupKey] && LABELS[groupKey][active.dataset.value]) || active.dataset.value;
+        lines.push(label + (price > 0 ? ` <span style="color:var(--accent)">+${price.toLocaleString('ru-RU')} ₽</span>` : ''));
       });
-    }
+
+      totalEl.textContent = sum.toLocaleString('ru-RU') + ' ₽';
+      if (breakdownEl) breakdownEl.innerHTML = lines.map(l => `<div>• ${l}</div>`).join('');
+
+      const axlesActive = document.querySelector('.config-options[data-group="axles"] .config-option.active');
+      const axlesDesc = document.getElementById('axles-desc');
+      if (axlesActive && axlesDesc) axlesDesc.textContent = AXLES_DESC[axlesActive.dataset.value] || '';
+
+      // Обновляем плавающий просмотр
+      renderViewer();
+    };
+
+    const applyPreset = (presetKey) => {
+      const preset = PRESETS[presetKey];
+      if (!preset) return;
+      currentPreset = presetKey;
+      currentBase = preset.base;
+      Object.entries(preset.opts).forEach(([g, v]) => setActive(g, v));
+      const descEl = document.getElementById('preset-desc');
+      if (descEl) descEl.textContent = preset.desc;
+      updateTotal();
+    };
+
+    configGroups.forEach(group => {
+      group.querySelectorAll('.config-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          const groupKey = group.dataset.group;
+
+          if (groupKey === 'preset') {
+            group.querySelectorAll('.config-option').forEach(o => o.classList.remove('active'));
+            opt.classList.add('active');
+            applyPreset(opt.dataset.value);
+            return;
+          }
+
+          group.querySelectorAll('.config-option').forEach(o => o.classList.remove('active'));
+          opt.classList.add('active');
+
+          // Если пользователь вручную поменял опцию — оставляем currentPreset,
+          // но в заголовке можно показать "(кастом)"
+          updateTotal();
+        });
+      });
+    });
+
+    // Инициализация
+    applyPreset('standard');
+  }
+});
