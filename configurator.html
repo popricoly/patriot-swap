@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Конфигуратор PATRIOT PICKUP — PATRIOT SWAP</title>
-  <meta name="description" content="2D-конфигуратор УАЗ Патриот Пикап: цвет, колёса, подвеска, бампер, лебёдка, двигатель.">
+  <meta name="description" content="2D-конфигуратор УАЗ Патриот Пикап: цвет кузова, колёса 33/35/37, подвеска, силовой бампер, лебёдка, двигатель.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -31,60 +31,37 @@
 </header>
 
 <main class="cfg-main">
-
   <div class="cfg-container">
 
-    <!-- ================= ЛЕВАЯ КОЛОНКА: СЦЕНА ================= -->
-    <section class="cfg-stage" aria-label="Предпросмотр конфигурации">
+    <!-- ================= СЦЕНА ================= -->
+    <section class="cfg-stage" aria-label="Предпросмотр автомобиля">
 
-      <div class="cfg-car-frame">
+      <div class="cfg-stage-head">
+        <span class="cfg-stage-label">PATRIOT PICKUP · предпросмотр</span>
+        <span class="cfg-stage-badge" id="cfg-variant-badge" hidden>базовое изображение</span>
+      </div>
 
-        <div class="cfg-car" id="cfg-car" style="--body-color:#1a1a1a">
+      <div class="cfg-car-frame" id="cfg-car-frame">
+        <div class="cfg-loader" id="cfg-loader" aria-hidden="true"></div>
+        <img
+          id="cfg-car-image"
+          src="IMG_4869.png"
+          alt="УАЗ Патриот Пикап в текущей комплектации"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        >
+      </div>
 
-          <!-- 1. Тень -->
-          <div class="cfg-layer" id="layer-shadow"></div>
+      <p class="cfg-fallback-note" id="cfg-fallback-note" hidden>
+        Показано базовое изображение. Загрузите вариант для выбранной комплектации — он подхватится автоматически.
+      </p>
 
-          <!-- 2. Элементы подвески (показываются при лифте) -->
-          <div class="cfg-layer" id="layer-suspension"></div>
-
-          <!-- 3. Цвет кузова (через CSS-маску + background-color) -->
-          <div class="cfg-layer cfg-body-color" id="layer-body-color"></div>
-
-          <!-- 4. Затенение кузова (multiply) -->
-          <div class="cfg-layer cfg-body-shade" id="layer-body-shade"></div>
-
-          <!-- 5. Стёкла -->
-          <div class="cfg-layer" id="layer-windows"></div>
-
-          <!-- 6. Детали: решётка, фары, ручки -->
-          <div class="cfg-layer" id="layer-details"></div>
-
-          <!-- 7. Бамперы -->
-          <div class="cfg-layer" id="layer-bumper-stock"></div>
-          <div class="cfg-layer" id="layer-bumper-armored"></div>
-
-          <!-- 8. Лебёдка -->
-          <div class="cfg-layer" id="layer-winch"></div>
-
-          <!-- 9. Шины -->
-          <div class="cfg-layer" id="layer-tires"></div>
-
-          <!-- 10. Диски -->
-          <div class="cfg-layer" id="layer-discs"></div>
-
-        </div><!-- /cfg-car -->
-
-      </div><!-- /cfg-car-frame -->
-
-      <!-- Динамические характеристики -->
+      <!-- Характеристики -->
       <div class="cfg-live-specs" aria-live="polite">
         <div class="cfg-spec-item">
           <span>Двигатель</span>
           <strong id="spec-engine">—</strong>
-        </div>
-        <div class="cfg-spec-item">
-          <span>Мощность</span>
-          <strong id="spec-power">—</strong>
         </div>
         <div class="cfg-spec-item">
           <span>Колёса</span>
@@ -94,22 +71,26 @@
           <span>Подвеска</span>
           <strong id="spec-suspension">—</strong>
         </div>
+        <div class="cfg-spec-item">
+          <span>Бампер</span>
+          <strong id="spec-bumper">—</strong>
+        </div>
+        <div class="cfg-spec-item">
+          <span>Лебёдка</span>
+          <strong id="spec-winch">—</strong>
+        </div>
+        <div class="cfg-spec-item">
+          <span>Мощность</span>
+          <strong id="spec-power">—</strong>
+        </div>
       </div>
 
-      <!-- Сообщение, если PNG-слои отсутствуют -->
-      <div class="cfg-missing" id="cfg-missing" hidden>
-        <strong>⚠ Не все слои найдены</strong>
-        <p>Проверьте, что в папке <code>img/layers/</code> лежат все 16 PNG-файлов. Подробный список — в инструкции.</p>
-        <ul id="cfg-missing-list"></ul>
-      </div>
+    </section>
 
-    </section><!-- /cfg-stage -->
-
-
-    <!-- ================= ПРАВАЯ КОЛОНКА: ОПЦИИ ================= -->
+    <!-- ================= ПАНЕЛЬ ОПЦИЙ ================= -->
     <aside class="cfg-panel" aria-label="Настройки конфигурации">
 
-      <h2 class="cfg-panel-title">Конфигуратор</h2>
+      <h2 class="cfg-panel-title">Соберите свой Patriot</h2>
 
       <!-- Двигатель -->
       <div class="cfg-group">
@@ -125,7 +106,7 @@
       <div class="cfg-group">
         <h3>Цвет кузова</h3>
         <div class="cfg-colors" data-group="bodyColor">
-          <button type="button" data-value="black" style="--c:#1a1a1a" aria-label="Чёрный"></button>
+          <button type="button" data-value="black" style="--c:#1a1a1a" aria-label="Чёрный" class="active"></button>
           <button type="button" data-value="white" style="--c:#e8e8e8" aria-label="Белый"></button>
           <button type="button" data-value="silver" style="--c:#a8aeb5" aria-label="Серебристый"></button>
           <button type="button" data-value="graphite" style="--c:#3a3f44" aria-label="Графит"></button>
@@ -142,17 +123,7 @@
         <div class="cfg-options" data-group="wheels">
           <button type="button" data-value="33" class="active">33″</button>
           <button type="button" data-value="35">35″</button>
-        </div>
-      </div>
-
-      <!-- Диски -->
-      <div class="cfg-group">
-        <h3>Диски</h3>
-        <div class="cfg-options" data-group="discs">
-          <button type="button" data-value="black" class="active">Чёрные</button>
-          <button type="button" data-value="silver">Серебро</button>
-          <button type="button" data-value="bronze">Бронза</button>
-          <button type="button" data-value="white">Белые</button>
+          <button type="button" data-value="37">37″</button>
         </div>
       </div>
 
@@ -182,6 +153,7 @@
           <button type="button" data-value="no" class="active">Без лебёдки</button>
           <button type="button" data-value="yes">Установить</button>
         </div>
+        <p class="cfg-group-note">Лебёдка устанавливается только с силовым бампером.</p>
       </div>
 
       <!-- Сводка -->
@@ -194,7 +166,7 @@
         </div>
 
         <p class="cfg-summary-note">
-          Итоговая стоимость зависит от состояния донора. Цены редактируются в
+          Итоговая стоимость зависит от состояния донора и работ. Цены редактируются в
           <code>js/configurator.js</code> → объект <code>CONFIG</code>.
         </p>
 
@@ -210,21 +182,18 @@
 
     </aside>
 
-  </div><!-- /cfg-container -->
-
+  </div>
 </main>
 
 <!-- ================= TOAST ================= -->
 <div class="cfg-toast" id="cfg-toast" role="status" aria-live="polite"></div>
 
-<!-- ================= МОДАЛКА «ЗАЯВКА» ================= -->
+<!-- ================= МОДАЛКА ================= -->
 <div class="cfg-modal" id="cfg-modal" hidden>
   <div class="cfg-modal-inner" role="dialog" aria-modal="true" aria-labelledby="cfg-modal-title">
     <button type="button" class="cfg-modal-close" id="cfg-modal-close" aria-label="Закрыть">×</button>
     <h3 id="cfg-modal-title">Заявка на конфигурацию</h3>
-
     <pre class="cfg-modal-pre" id="cfg-modal-pre"></pre>
-
     <div class="cfg-modal-actions">
       <a class="cfg-btn cfg-btn-primary" id="cfg-modal-mail" href="#">✉ Открыть почту</a>
       <button type="button" class="cfg-btn cfg-btn-outline" id="cfg-modal-copy">📋 Скопировать текст</button>
