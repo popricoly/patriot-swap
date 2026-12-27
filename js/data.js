@@ -20,12 +20,12 @@ window.APP_DATA = {
     },
     {
       id: 'pickup-v6',
-      name: 'PATRIOT PICKUP V6',
+      name: 'PATRIOT PICKUP ',
       bodyType: 'Пикап',
       donor: 'Toyota 5VZ-FE 3.4 V6',
       shortDesc: 'Бюджетный свап V6, АКПП, кузов пикап, Raptor в базе.',
       priceFrom: 'от 1 550 000 ₽',
-      image: 'https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=1200&q=80'
+      image: img/uaz-pickup.jpg
     },
     {
       id: 'expedition',
