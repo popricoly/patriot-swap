@@ -25,7 +25,7 @@ window.APP_DATA = {
       donor: 'Toyota 5VZ-FE 3.4 V6',
       shortDesc: 'Бюджетный свап V6, АКПП, кузов пикап, Raptor в базе.',
       priceFrom: 'от 1 550 000 ₽',
-      image: img/uaz-pickup-v6.jpg
+      image:img/patriot-orange.png
     },
     {
       id: 'expedition',
