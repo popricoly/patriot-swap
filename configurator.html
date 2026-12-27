@@ -37,7 +37,7 @@
       <div class="config-grid">
         <div>
 
-          <!-- МОДИФИКАЦИЯ (пресеты) -->
+          <!-- МОДИФИКАЦИЯ -->
           <div class="config-group reveal">
             <h3>Модификация</h3>
             <div class="config-options" data-group="preset">
@@ -47,7 +47,7 @@
               <div class="config-option" data-value="extreme" data-base="2400000">Экстремал</div>
             </div>
             <p class="muted" id="preset-desc" style="font-size:13px;margin-top:12px">
-              Базовая сборка: 5VZ-FE V6, внедорожник, колёса 33″, штатные мосты.
+              Базовая сборка: 5VZ-FE V6, АКПП A340E, внедорожник, колёса 33″, штатные мосты.
             </p>
           </div>
 
@@ -58,6 +58,18 @@
               <div class="config-option active" data-value="v6" data-price="0">5VZ-FE V6</div>
               <div class="config-option" data-value="v8" data-price="200000">1UZ-FE V8</div>
             </div>
+          </div>
+
+          <!-- ТРАНСМИССИЯ -->
+          <div class="config-group reveal">
+            <h3>Трансмиссия</h3>
+            <div class="config-options" data-group="transmission">
+              <div class="config-option active" data-value="at" data-price="0">АКПП A340E</div>
+              <div class="config-option" data-value="mt" data-price="0">МКПП R151F</div>
+            </div>
+            <p class="muted" style="font-size:13px;margin-top:12px">
+              <strong>АКПП A340E</strong> — комфорт в городе и на бездорожье, плавное переключение. <strong>МКПП R151F</strong> — полный контроль, ремонтопригодность. Под 1UZ-FE МКПП ставится через индивидуальный переходник.
+            </p>
           </div>
 
           <!-- КУЗОВ -->
@@ -109,6 +121,22 @@
             </div>
           </div>
 
+          <!-- ЦВЕТ RAPTOR (показывается только при выборе Raptor) -->
+          <div class="config-group" id="raptor-color-group" style="display:none">
+            <h3>Цвет покрытия Raptor</h3>
+            <div class="config-options" data-group="raptorColor">
+              <div class="config-option active" data-value="black" data-price="0">Чёрный</div>
+              <div class="config-option" data-value="graphite" data-price="0">Графит</div>
+              <div class="config-option" data-value="orange" data-price="0">Оранжевый</div>
+              <div class="config-option" data-value="white" data-price="0">Белый</div>
+              <div class="config-option" data-value="khaki" data-price="0">Хаки</div>
+              <div class="config-option" data-value="red" data-price="0">Красный</div>
+            </div>
+            <p class="muted" style="font-size:13px;margin-top:12px">
+              Полиуретановое покрытие Raptor в выбранном цвете. Все цвета — одинаковая цена.
+            </p>
+          </div>
+
           <!-- ЛЕБЁДКА -->
           <div class="config-group reveal">
             <h3>Лебёдка</h3>
@@ -118,7 +146,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: БЛОКИРОВКИ -->
+          <!-- БЛОКИРОВКИ -->
           <div class="config-group reveal">
             <h3>Блокировки дифференциалов</h3>
             <div class="config-options" data-group="lockers">
@@ -128,7 +156,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: ШНОРКЕЛЬ -->
+          <!-- ШНОРКЕЛЬ -->
           <div class="config-group reveal">
             <h3>Шноркель</h3>
             <div class="config-options" data-group="snorkel">
@@ -137,7 +165,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: БАМПЕРЫ -->
+          <!-- БАМПЕРЫ -->
           <div class="config-group reveal">
             <h3>Силовые бамперы</h3>
             <div class="config-options" data-group="bumpers">
@@ -147,7 +175,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: ПОРОГИ -->
+          <!-- ПОРОГИ -->
           <div class="config-group reveal">
             <h3>Силовые пороги</h3>
             <div class="config-options" data-group="sliders">
@@ -156,7 +184,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: СВЕТ -->
+          <!-- СВЕТ -->
           <div class="config-group reveal">
             <h3>Дополнительный свет</h3>
             <div class="config-options" data-group="lights">
@@ -166,7 +194,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: БАГАЖНИК -->
+          <!-- БАГАЖНИК -->
           <div class="config-group reveal">
             <h3>Экспедиционный багажник</h3>
             <div class="config-options" data-group="roofrack">
@@ -175,7 +203,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: ЗАЩИТА ДНИЩА -->
+          <!-- ЗАЩИТА ДНИЩА -->
           <div class="config-group reveal">
             <h3>Защита днища</h3>
             <div class="config-options" data-group="skidplate">
@@ -184,7 +212,7 @@
             </div>
           </div>
 
-          <!-- НОВОЕ: СИДЕНЬЯ -->
+          <!-- СИДЕНЬЯ -->
           <div class="config-group reveal">
             <h3>Сиденья</h3>
             <div class="config-options" data-group="seats">
